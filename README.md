@@ -75,7 +75,10 @@ or open the file in VS Code.
 ### Notes on the output
 
 - `page_number` is the physical page number in the PDF, not the number printed on the textbook page.
-- Chapter detection looks for a line starting with `Chapter <number>` in the first five lines of a page. Pages after a heading keep that chapter until the next heading. If your textbook uses a different heading style, pass `--chapter-number` for each file.
+- **Lesson detection:** the pipeline first looks for a contents page (a page with lines like `1. Gravitation.........1`). Body headings count as lessons only when both the number and the title match an entry in that list. Numbered exercise questions such as `1. What is matter?` are ignored. The `lessons_in_contents` and `lessons_matched_in_body` fields in `pages.json` show what was found, and the command prints any contents lesson that was not found in the body.
+- If there is no contents page, the pipeline looks for `Chapter <number>` headings in the first five lines of each page instead.
+- Pages after a heading keep that lesson or chapter until the next heading. To force one label for the whole file, pass `--chapter-number` (and optionally `--chapter-title`).
+- Lesson headings must be on one line, with the title on the same line as the number. If a heading is split across two lines in the PDF, it won't be matched and the command will list it under "Not found in body".
 - Chunks are created per page, so each chunk maps to one page for citations. Text at the end of one page does not continue into the next page's chunks.
 
 ## Project structure

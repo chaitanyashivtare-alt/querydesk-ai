@@ -4,19 +4,26 @@ Output layout for ``ingest_pdf(Path("science.pdf"), Path("data/processed"))``::
 
     data/processed/science/pages.json
     data/processed/science/chunks.json
+
+Lesson detection, in order of preference:
+
+1. ``chapter_number`` set in the settings: that label is used for every page.
+2. A contents page lists the lessons: body headings are matched against it.
+3. Otherwise a ``Chapter N`` heading at the top of a page is used.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .chapters import detect_chapter
 from .chunk import split_text
 from .clean import clean_text
 from .extract import extract_raw_pages
+from .lessons import ContentsEntry, assign_lessons, find_contents_entries
 from .models import ChunkRecord, PageRecord
 
 
@@ -36,39 +43,51 @@ class IngestionSettings:
 
 
 @dataclass(frozen=True)
+class BuildResult:
+    pages: list[PageRecord]
+    lessons_in_contents: list[ContentsEntry] = field(default_factory=list)
+    lessons_matched: list[ContentsEntry] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class IngestionSummary:
     source: str
     pages_total: int
     pages_with_text: int
     chunks_total: int
+    lessons_in_contents: int
+    lessons_matched: int
+    lessons_unmatched: list[str]  # "N Title" for each contents lesson not found in the body
     output_dir: Path
 
 
-def build_pages(source: str, raw_pages: list[str], settings: IngestionSettings) -> list[PageRecord]:
-    """Clean each page and attach chapter metadata.
-
-    A chapter heading applies to the page it appears on and to the following
-    pages until the next heading.
-    """
-    pages: list[PageRecord] = []
-    chapter: tuple[str | None, str | None] = (None, None)
-    for page_number, raw in enumerate(raw_pages, start=1):
-        if settings.chapter_number is not None:
-            chapter = (settings.chapter_number, settings.chapter_title)
+def build_pages(source: str, raw_pages: list[str], settings: IngestionSettings) -> BuildResult:
+    """Clean each page and attach lesson (chapter) metadata."""
+    if settings.chapter_number is not None:
+        labels = [(settings.chapter_number, settings.chapter_title)] * len(raw_pages)
+        contents: list[ContentsEntry] = []
+        matched: list[ContentsEntry] = []
+    else:
+        contents = find_contents_entries(raw_pages)
+        if contents:
+            per_page, matched_numbers = assign_lessons(raw_pages, contents)
+            labels = [(entry.number, entry.title) if entry else (None, None) for entry in per_page]
+            matched = [entry for entry in contents if entry.number in matched_numbers]
         else:
-            detected = detect_chapter(raw)
-            if detected[0] is not None:
-                chapter = detected
-        pages.append(
-            PageRecord(
-                source=source,
-                page_number=page_number,
-                chapter_number=chapter[0],
-                chapter_title=chapter[1],
-                text=clean_text(raw),
-            )
+            labels = _chapter_pattern_labels(raw_pages)
+            matched = []
+
+    pages = [
+        PageRecord(
+            source=source,
+            page_number=page_number,
+            chapter_number=label[0],
+            chapter_title=label[1],
+            text=clean_text(raw),
         )
-    return pages
+        for page_number, (raw, label) in enumerate(zip(raw_pages, labels), start=1)
+    ]
+    return BuildResult(pages=pages, lessons_in_contents=contents, lessons_matched=matched)
 
 
 def build_chunks(
@@ -105,14 +124,27 @@ def ingest_pdf(
     source = pdf_path.name
     document_id = _safe_document_id(pdf_path.stem)
 
-    pages = build_pages(source, extract_raw_pages(pdf_path), settings)
+    built = build_pages(source, extract_raw_pages(pdf_path), settings)
+    pages = built.pages
     chunks = build_chunks(pages, settings, document_id)
+
+    matched_numbers = {entry.number for entry in built.lessons_matched}
+    unmatched = [
+        f"{entry.number} {entry.title}"
+        for entry in built.lessons_in_contents
+        if entry.number not in matched_numbers
+    ]
 
     document_dir = Path(output_dir) / document_id
     document_dir.mkdir(parents=True, exist_ok=True)
     _write_json(
         document_dir / "pages.json",
-        {"source": source, "pages": [asdict(page) for page in pages]},
+        {
+            "source": source,
+            "lessons_in_contents": [asdict(entry) for entry in built.lessons_in_contents],
+            "lessons_matched_in_body": [asdict(entry) for entry in built.lessons_matched],
+            "pages": [asdict(page) for page in pages],
+        },
     )
     _write_json(
         document_dir / "chunks.json",
@@ -128,8 +160,23 @@ def ingest_pdf(
         pages_total=len(pages),
         pages_with_text=sum(1 for page in pages if page.text),
         chunks_total=len(chunks),
+        lessons_in_contents=len(built.lessons_in_contents),
+        lessons_matched=len(built.lessons_matched),
+        lessons_unmatched=unmatched,
         output_dir=document_dir,
     )
+
+
+def _chapter_pattern_labels(raw_pages: list[str]) -> list[tuple[str | None, str | None]]:
+    """Fallback: use ``Chapter N`` headings, carried forward until the next heading."""
+    labels: list[tuple[str | None, str | None]] = []
+    current: tuple[str | None, str | None] = (None, None)
+    for raw in raw_pages:
+        detected = detect_chapter(raw)
+        if detected[0] is not None:
+            current = detected
+        labels.append(current)
+    return labels
 
 
 def _safe_document_id(stem: str) -> str:

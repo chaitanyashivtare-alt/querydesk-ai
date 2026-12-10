@@ -46,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Source:            {summary.source}")
     print(f"Pages:             {summary.pages_total} ({summary.pages_with_text} with text)")
     print(f"Chunks:            {summary.chunks_total}")
+    if summary.lessons_in_contents:
+        print(f"Lessons in contents: {summary.lessons_in_contents}, matched in body: {summary.lessons_matched}")
+        for title in summary.lessons_unmatched:
+            print(f"  Not found in body: {title}")
     print(f"Output folder:     {summary.output_dir}")
     if summary.pages_with_text < summary.pages_total:
         print("Warning: some pages have no extractable text (scanned or image-only pages).")
