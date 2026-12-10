@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# QueryDesk AI / EduSarthi: textbooks and private data must never be committed
+*.pdf
+data/
+textbooks/
+uploads/
