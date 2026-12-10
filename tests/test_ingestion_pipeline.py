@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-fitz = pytest.importorskip("fitz")
+fitz = pytest.importorskip("pymupdf")
 
 from querydesk.ingestion.pipeline import IngestionSettings, ingest_pdf  # noqa: E402
 
