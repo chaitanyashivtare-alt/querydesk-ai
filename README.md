@@ -81,15 +81,28 @@ or open the file in VS Code.
 - Lesson headings must be on one line, with the title on the same line as the number. If a heading is split across two lines in the PDF, it won't be matched and the command will list it under "Not found in body".
 - Chunks are created per page, so each chunk maps to one page for citations. Text at the end of one page does not continue into the next page's chunks.
 
-## Search the chunks (BM25 keyword search)
-
-After ingestion, search the chunks for a question or keywords:
+## Create embeddings (one time per textbook and model)
 
 ```powershell
-python -m querydesk.retrieval "kinetic energy" --chunks data\processed\sci\chunks.json --top-k 5
+python -m querydesk.retrieval.build_embeddings --chunks data\processed\sci\chunks.json --model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 ```
 
-Each result shows its score, physical page, lesson and chunk ID, followed by the start of the chunk text. The search needs no internet access and no API key.
+This writes `data\processed\sci\vectors.json`. The first run downloads the model, which needs internet access. Later runs use the copy in `data\model_cache`.
+
+## Search the chunks
+
+```powershell
+python -m querydesk.retrieval "kinetic energy" --top-k 5
+python -m querydesk.retrieval "kinetic energy" --mode bm25
+python -m querydesk.retrieval "kinetic energy" --mode semantic
+```
+
+Modes:
+- `bm25`: keyword matching only. No model needed.
+- `semantic`: meaning-based matching only. Needs `vectors.json`.
+- `hybrid` (default): both results combined by rank. Needs `vectors.json`.
+
+Each result shows its score, physical page, lesson and chunk ID, followed by the start of the chunk text. Searching after the model is downloaded needs no internet access and no API key.
 
 ## Project structure
 
