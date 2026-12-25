@@ -15,7 +15,22 @@ from querydesk.ingestion.models import ChunkRecord
 
 
 class Embedder(Protocol):
+    query_prefix: str  # added in front of each question before embedding
+    passage_prefix: str  # added in front of each textbook chunk before embedding
+
     def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+
+
+def prefixes_for_model(model_name: str) -> tuple[str, str]:
+    """Return ``(query_prefix, passage_prefix)`` for a model.
+
+    The E5 family was trained with "query: " before questions and
+    "passage: " before documents, and works best when they are used. The
+    other models here take plain text.
+    """
+    if "e5" in model_name.lower():
+        return "query: ", "passage: "
+    return "", ""
 
 
 class FastEmbedEmbedder:
@@ -26,6 +41,7 @@ class FastEmbedEmbedder:
         from fastembed import TextEmbedding
 
         self.model_name = model_name
+        self.query_prefix, self.passage_prefix = prefixes_for_model(model_name)
         self._model = TextEmbedding(
             model_name=model_name,
             cache_dir=str(cache_dir) if cache_dir else None,
@@ -41,7 +57,7 @@ def embed_chunks(
     """Embed every chunk's text, in batches, returning vectors in the same order."""
     if batch_size <= 0:
         raise ValueError("batch_size must be positive")
-    texts = [chunk.text for chunk in chunks]
+    texts = [embedder.passage_prefix + chunk.text for chunk in chunks]
     vectors: list[list[float]] = []
     for start in range(0, len(texts), batch_size):
         vectors.extend(embedder.embed(texts[start : start + batch_size]))
@@ -50,4 +66,4 @@ def embed_chunks(
 
 def embed_query(question: str, embedder: Embedder) -> list[float]:
     """Embed one question so it can be compared with chunk vectors."""
-    return embedder.embed([question])[0]
+    return embedder.embed([embedder.query_prefix + question])[0]

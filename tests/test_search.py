@@ -31,6 +31,9 @@ VECTORS = {
 class FakeEmbedder:
     """Every question maps to the vector [1, 0], which points at chunk 3."""
 
+    query_prefix = ""
+    passage_prefix = ""
+
     def embed(self, texts):
         return [[1.0, 0.0] for _ in texts]
 

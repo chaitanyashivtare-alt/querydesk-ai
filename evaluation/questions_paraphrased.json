@@ -4,7 +4,7 @@
   {"question": "What shape is formed when a cone is sliced by a tilted flat surface?", "expected_pages": [13]},
   {"question": "What constant gives the attraction between two one-kilogram masses placed one metre apart?", "expected_pages": [14]},
   {"question": "Which English scientist wrote the book Principia and proposed the laws of motion?", "expected_pages": [12]},
-  {"question": "On what property do the elements in today's arrangement get ordered, rather than on their mass?", "expected_pages": [30, 31]},
+  {"question": "Which property decides where an element is placed in today's periodic table?", "expected_pages": [30, 31]},
   {"question": "How many horizontal lines of elements does today's arrangement of elements have?", "expected_pages": [31]},
   {"question": "What is the force that pulls objects down toward the earth?", "expected_pages": [11]},
   {"question": "What happens to an object when a push or a pull acts on it?", "expected_pages": [11]},
