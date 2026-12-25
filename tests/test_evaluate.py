@@ -53,3 +53,9 @@ def test_shipped_question_file_is_valid():
     questions = load_questions(Path("evaluation/questions.json"))
     assert len(questions) >= 10
     assert all(item.expected_pages for item in questions)
+
+
+def test_paraphrased_question_file_is_valid():
+    questions = load_questions(Path("evaluation/questions_paraphrased.json"))
+    assert len(questions) >= 10
+    assert all(item.expected_pages for item in questions)

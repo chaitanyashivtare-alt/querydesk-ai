@@ -1,0 +1,12 @@
+[
+  {"question": "Which scientist arranged the known elements by their properties and left gaps for elements not yet found?", "expected_pages": [27, 28]},
+  {"question": "What pattern did someone notice when elements were listed in order, where every eighth element had similar properties?", "expected_pages": [27]},
+  {"question": "What shape is formed when a cone is sliced by a tilted flat surface?", "expected_pages": [13]},
+  {"question": "What constant gives the attraction between two one-kilogram masses placed one metre apart?", "expected_pages": [14]},
+  {"question": "Which English scientist wrote the book Principia and proposed the laws of motion?", "expected_pages": [12]},
+  {"question": "On what property do the elements in today's arrangement get ordered, rather than on their mass?", "expected_pages": [30, 31]},
+  {"question": "How many horizontal lines of elements does today's arrangement of elements have?", "expected_pages": [31]},
+  {"question": "What is the force that pulls objects down toward the earth?", "expected_pages": [11]},
+  {"question": "What happens to an object when a push or a pull acts on it?", "expected_pages": [11]},
+  {"question": "Which astronomer found that planets travel in oval-shaped orbits?", "expected_pages": [12, 13]}
+]
