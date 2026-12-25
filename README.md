@@ -111,6 +111,19 @@ The default vectors file is `data\processed\sci\vectors_e5.json`. The model name
 
 Each result shows its score, physical page, lesson and chunk ID, followed by the start of the chunk text. Searching after the model is downloaded needs no internet access and no API key.
 
+## Ask a question (answers with citations)
+
+Answers are written by a local model run by [Ollama](https://ollama.com), so no text leaves your computer. Install Ollama, open it once, then download the model:
+
+```powershell
+ollama pull llama3.2:3b
+python -m querydesk.answering "How were elements arranged in the periodic table?" --model llama3.2:3b
+```
+
+The answer cites the passages it used, like `[S1]`, and the `Sources:` list gives the lesson and page for each one. If the textbook passages don't contain the answer, the program says so and gives no sources. The model is told to answer only from the retrieved passages, and an answer that cites no passage is rejected.
+
+If you see "Ollama is not running", start the Ollama app and try again.
+
 ## Project structure
 
 ```text
