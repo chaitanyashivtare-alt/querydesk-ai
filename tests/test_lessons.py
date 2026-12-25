@@ -85,3 +85,17 @@ def test_page_starting_a_new_lesson_is_labelled_with_the_first_heading():
 
     assert per_page == [ENTRIES[0]]
     assert matched == {"1", "2"}
+
+
+def test_heading_with_no_space_after_number_is_matched():
+    # Real PDF text: "2.Periodic Classification of Elements" (no space, plural).
+    page = "2.Periodic Classification of Elements\nElements and their classification."
+    assert find_heading_entries(page, ENTRIES) == [ENTRIES[1]]
+
+
+def test_plural_or_small_spelling_difference_in_title_is_matched():
+    assert find_heading_entries("2. Periodic Classification of Elements", ENTRIES) == [ENTRIES[1]]
+
+
+def test_different_title_with_same_number_is_not_matched():
+    assert find_heading_entries("2. Motion of Particles\nText.", ENTRIES) == []

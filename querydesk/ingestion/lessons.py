@@ -11,18 +11,27 @@ This module only uses the raw page text, so it can be tested without PyMuPDF.
 
 from __future__ import annotations
 
+import difflib
 import re
 from dataclasses import dataclass
 
 # A contents entry: number, title, dot leaders, then the page number.
 _CONTENTS_ENTRY = re.compile(r"(\d{1,2})\.\s+(.+?)\s*\.{3,}\s*\d+", re.DOTALL)
-# A numbered item in the body. Group 2 is the rest of the line, which is
-# compared with the known title. The lookahead lets matches overlap, so a
-# heading that follows other numbered text on the same line is still found.
-_NUMBERED_LINE = re.compile(r"(?=(?<![\w.])(\d{1,2})\.[ \t]+([^\n]*))")
+# A numbered item in the body. The space after the dot is optional, because
+# PDF text often reads "2.Periodic". Group 2 is the rest of the line. The
+# lookahead lets matches overlap, so a heading that follows other numbered
+# text on the same line is still found.
+_NUMBERED_LINE = re.compile(r"(?=(?<![\w.])(\d{1,2})\.[ \t]*([^\n]*))")
+
+# Three or more dots in a row are dot leaders, which only appear on contents lines.
+_DOT_LEADERS = re.compile(r"\.{3,}")
 
 # A page counts as the contents page only if it lists at least this many lessons.
 MIN_CONTENTS_ENTRIES = 2
+# How closely the start of a body heading must match a contents title (0 to 1).
+# 0.9 accepts small differences such as "Element" vs "Elements" but rejects
+# different titles.
+TITLE_SIMILARITY = 0.9
 
 
 @dataclass(frozen=True)
@@ -45,8 +54,12 @@ def find_heading_entries(page_text: str, entries: list[ContentsEntry]) -> list[C
     by_number = {entry.number: entry for entry in entries}
     found: list[ContentsEntry] = []
     for match in _NUMBERED_LINE.finditer(page_text):
+        # Contents lines have dot leaders ("Gravitation....1"). They are not body
+        # headings, so skip them, otherwise the contents page would match itself.
+        if _DOT_LEADERS.search(match.group(2)):
+            continue
         entry = by_number.get(match.group(1))
-        if entry and _normalise(match.group(2)) == _normalise(entry.title):
+        if entry and _title_matches(match.group(2), entry.title):
             found.append(entry)
     return found
 
@@ -81,6 +94,22 @@ def _parse_contents_page(page_text: str) -> list[ContentsEntry]:
         title = " ".join(match.group(2).split())
         entries.append(ContentsEntry(number=match.group(1), title=title))
     return entries
+
+
+def _title_matches(body_text: str, title: str) -> bool:
+    """Compare the start of the body text with a contents title.
+
+    Only as many words as the title has are compared, so a heading followed
+    by more text on the same line still matches.
+    """
+    title_words = _normalise(title).split()
+    body_words = _normalise(body_text).split()[: len(title_words)]
+    if not title_words or not body_words:
+        return False
+    similarity = difflib.SequenceMatcher(
+        None, " ".join(title_words), " ".join(body_words)
+    ).ratio()
+    return similarity >= TITLE_SIMILARITY
 
 
 def _normalise(text: str) -> str:
