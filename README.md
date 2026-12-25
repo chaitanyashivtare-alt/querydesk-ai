@@ -81,6 +81,16 @@ or open the file in VS Code.
 - Lesson headings must be on one line, with the title on the same line as the number. If a heading is split across two lines in the PDF, it won't be matched and the command will list it under "Not found in body".
 - Chunks are created per page, so each chunk maps to one page for citations. Text at the end of one page does not continue into the next page's chunks.
 
+## Search the chunks (BM25 keyword search)
+
+After ingestion, search the chunks for a question or keywords:
+
+```powershell
+python -m querydesk.retrieval "kinetic energy" --chunks data\processed\sci\chunks.json --top-k 5
+```
+
+Each result shows its score, physical page, lesson and chunk ID, followed by the start of the chunk text. The search needs no internet access and no API key.
+
 ## Project structure
 
 ```text
