@@ -33,8 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--vectors",
         type=Path,
-        default=Path("data/processed/sci/vectors.json"),
-        help="Path to vectors.json (default: data/processed/sci/vectors.json)",
+        default=Path("data/processed/sci/vectors_e5.json"),
+        help="Path to vectors file (default: data/processed/sci/vectors_e5.json)",
     )
     parser.add_argument(
         "--cache-dir",

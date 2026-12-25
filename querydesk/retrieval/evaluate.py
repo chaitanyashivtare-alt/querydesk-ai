@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--questions", type=Path, default=Path("evaluation/questions.json"))
     parser.add_argument("--chunks", type=Path, default=Path("data/processed/sci/chunks.json"))
-    parser.add_argument("--vectors", type=Path, default=Path("data/processed/sci/vectors.json"))
+    parser.add_argument("--vectors", type=Path, default=Path("data/processed/sci/vectors_e5.json"))
     parser.add_argument("--cache-dir", type=Path, default=Path("data/model_cache"))
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args(argv)

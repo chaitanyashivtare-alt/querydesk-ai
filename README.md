@@ -83,11 +83,15 @@ or open the file in VS Code.
 
 ## Create embeddings (one time per textbook and model)
 
+The default model is `intfloat/multilingual-e5-large`. It's the best result we've measured for this textbook, but it's a 1.5 GB download (2.25 GB on disk), and embedding takes several minutes on a laptop.
+
 ```powershell
-python -m querydesk.retrieval.build_embeddings --chunks data\processed\sci\chunks.json --model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+python -m querydesk.retrieval.build_embeddings --chunks data\processed\sci\chunks.json --model intfloat/multilingual-e5-large --out data\processed\sci\vectors_e5.json
 ```
 
-This writes `data\processed\sci\vectors.json`. The first run downloads the model, which needs internet access. Later runs use the copy in `data\model_cache`.
+This writes `data\processed\sci\vectors_e5.json`. The first run downloads the model, which needs internet access. Later runs use the copy in `data\model_cache`.
+
+A smaller alternative is `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (252 MB). Build it to a different file, for example `--out data\processed\sci\vectors_minilm.json`, and pass that file with `--vectors`.
 
 ## Search the chunks
 
@@ -95,12 +99,15 @@ This writes `data\processed\sci\vectors.json`. The first run downloads the model
 python -m querydesk.retrieval "kinetic energy" --top-k 5
 python -m querydesk.retrieval "kinetic energy" --mode bm25
 python -m querydesk.retrieval "kinetic energy" --mode semantic
+python -m querydesk.retrieval "kinetic energy" --vectors data\processed\sci\vectors_minilm.json
 ```
 
 Modes:
 - `bm25`: keyword matching only. No model needed.
-- `semantic`: meaning-based matching only. Needs `vectors.json`.
-- `hybrid` (default): both results combined by rank. Needs `vectors.json`.
+- `semantic`: meaning-based matching only. Needs a vectors file.
+- `hybrid` (default): both results combined by rank. Needs a vectors file.
+
+The default vectors file is `data\processed\sci\vectors_e5.json`. The model name is stored inside that file, so search always uses the same model that built the vectors.
 
 Each result shows its score, physical page, lesson and chunk ID, followed by the start of the chunk text. Searching after the model is downloaded needs no internet access and no API key.
 
