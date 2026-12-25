@@ -33,6 +33,29 @@ python -m uvicorn app.main:app --reload
 
 Then open http://127.0.0.1:8000/health. You should see `{"status":"ok"}`.
 
+## Run the web app
+
+You need two terminals, both in `C:\Projects\querydesk-ai`, and Ollama running with the model downloaded.
+
+Terminal 1, the backend:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload
+```
+
+Terminal 2, the chat screen. Install Node.js LTS from nodejs.org first, if it isn't installed:
+
+```powershell
+cd C:\Projects\querydesk-ai\frontend
+npm install
+npm run dev
+```
+
+Open the address that `npm run dev` prints (usually http://localhost:5173). The first question can take a minute while the model loads.
+
+The backend reads these settings from environment variables, with the defaults shown: `EDUSARTHI_CHUNKS` (`data/processed/sci/chunks.json`), `EDUSARTHI_VECTORS` (`data/processed/sci/vectors_e5.json`), `EDUSARTHI_OLLAMA_MODEL` (`llama3.2:3b`), `EDUSARTHI_TOP_K` (`5`).
+
 ## Ingest a textbook PDF
 
 Use only textbook PDFs you are permitted to use. Keep them outside the repository (for example `C:\Books\`). Never commit PDFs or generated data.
