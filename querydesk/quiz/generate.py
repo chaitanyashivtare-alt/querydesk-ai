@@ -101,6 +101,9 @@ def _question_from_item(item: object, passages: list[ChunkRecord]) -> QuizQuesti
         return None
     if len({option.casefold() for option in options}) != OPTION_COUNT:
         return None
+    # An option that repeats the question is not a real answer choice.
+    if question.casefold() in {option.casefold() for option in options}:
+        return None
     correct_index = _valid_int(item.get("correct_index"))
     if correct_index is None or not 0 <= correct_index < OPTION_COUNT:
         return None
@@ -117,16 +120,38 @@ def _question_from_item(item: object, passages: list[ChunkRecord]) -> QuizQuesti
     )
 
 
-def parse_quiz_reply(reply: str, passages: list[ChunkRecord]) -> list[QuizQuestion]:
-    """Turn the model's reply into valid questions. Invalid items are dropped."""
+def _quiz_items(reply: str) -> list | None:
+    """Find the question items in the reply. Accepts a list, a single object, or an object holding a list."""
+    # Try the whole reply first. A list-shaped search would wrongly match the
+    # "options" array inside a single question object.
+    try:
+        whole = json.loads(reply)
+    except json.JSONDecodeError:
+        whole = None
+    if isinstance(whole, list):
+        return whole
+    if isinstance(whole, dict):
+        if "question" in whole:
+            return [whole]
+        for value in whole.values():
+            if isinstance(value, list):
+                return value
+        return None
+    # The reply has extra text around the JSON. Take the outermost list.
     match = _JSON_ARRAY.search(reply)
     if match is None:
-        return []
+        return None
     try:
-        items = json.loads(match.group(0))
+        parsed = json.loads(match.group(0))
     except json.JSONDecodeError:
-        return []
-    if not isinstance(items, list):
+        return None
+    return parsed if isinstance(parsed, list) else None
+
+
+def parse_quiz_reply(reply: str, passages: list[ChunkRecord]) -> list[QuizQuestion]:
+    """Turn the model's reply into valid questions. Invalid items are dropped."""
+    items = _quiz_items(reply)
+    if items is None:
         return []
     questions = [_question_from_item(item, passages) for item in items]
     return [question for question in questions if question is not None]

@@ -225,3 +225,13 @@ def test_generate_quiz_uses_json_mode_when_available():
 def test_reply_wrapped_in_object_is_accepted():
     reply = json.dumps({"questions": [item()]})
     assert len(parse_quiz_reply(reply, passages_for_test())) == 1
+
+
+def test_single_question_object_is_accepted():
+    reply = json.dumps(item())  # one object, not a list
+    assert len(parse_quiz_reply(reply, passages_for_test())) == 1
+
+
+def test_option_that_repeats_the_question_is_dropped():
+    bad = item(question="Atomic mass", options=["Atomic mass", "Colour", "Density", "Melting point"])
+    assert parse_quiz_reply(json.dumps([bad]), passages_for_test()) == []
