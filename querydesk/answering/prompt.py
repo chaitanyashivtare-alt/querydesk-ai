@@ -12,7 +12,8 @@ INSTRUCTIONS = (
     "Answer the student's question using ONLY the numbered sources below. "
     "Write the answer in the same language as the student's question: "
     "if the question is in Marathi, answer in Marathi. "
-    "After each statement, cite the source it came from, like [S1]. "
+    "Always write a full sentence that answers the question, then cite the source it came from, like [S1]. "
+    "Never reply with only a citation. "
     f"If the sources do not contain the answer, reply with exactly {NOT_IN_TEXTBOOK} and nothing else."
 )
 

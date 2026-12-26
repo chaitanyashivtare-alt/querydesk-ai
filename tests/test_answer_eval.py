@@ -19,3 +19,15 @@ def test_fallback_is_not_found_even_with_citations():
 
 def test_no_citations_but_found_is_wrong_page():
     assert score(True, set(), (27,)) == "WRONG PAGE"
+
+
+from app.evaluate_answers import has_content  # noqa: E402
+
+
+def test_citation_only_answer_has_no_content():
+    assert not has_content("[S1]")
+    assert not has_content("[S1] (lesson 2, page 27)")
+
+
+def test_real_sentence_has_content():
+    assert has_content("Newton was born in England in 1642 [S1].")

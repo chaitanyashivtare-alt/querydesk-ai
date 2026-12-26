@@ -9,6 +9,7 @@ least one page where the textbook answers the question. Run from the repo folder
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 from querydesk.retrieval.evaluate import load_questions
@@ -16,6 +17,13 @@ from querydesk.retrieval.evaluate import load_questions
 from .service import Settings, load_answerer
 
 PREVIEW_CHARS = 200
+MIN_ANSWER_CHARS = 15
+_CITATION = re.compile(r"\[S\d+\]|\(lesson [^)]*\)")
+
+
+def has_content(text: str) -> bool:
+    """True if the answer says something besides citations such as [S1]."""
+    return len(_CITATION.sub("", text).strip()) >= MIN_ANSWER_CHARS
 
 
 def score(found: bool, cited_pages: set[int], expected_pages: tuple[int, ...]) -> str:
@@ -34,12 +42,14 @@ def main(argv: list[str] | None = None) -> int:
 
     answerer = load_answerer(Settings.from_env())
     questions = load_questions(args.questions)
-    counts = {"OK": 0, "WRONG PAGE": 0, "NOT FOUND": 0}
+    counts = {"OK": 0, "WRONG PAGE": 0, "NOT FOUND": 0, "EMPTY": 0}
 
     for question in questions:
         result = answerer.ask(question.question)
         cited = {citation.page_number for citation in result.citations}
         status = score(result.found, cited, question.expected_pages)
+        if status == "OK" and not has_content(result.text):
+            status = "EMPTY"
         counts[status] += 1
         preview = " ".join(result.text.split())[:PREVIEW_CHARS]
         print(f"[{status}] {question.question}")
@@ -48,7 +58,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"Total {len(questions)}: OK {counts['OK']}, "
-        f"wrong page {counts['WRONG PAGE']}, not found {counts['NOT FOUND']}"
+        f"wrong page {counts['WRONG PAGE']}, not found {counts['NOT FOUND']}, "
+        f"empty {counts['EMPTY']}"
     )
     return 0
 
