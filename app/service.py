@@ -36,7 +36,7 @@ class Settings:
             chunks_path=Path(os.getenv("EDUSARTHI_CHUNKS", "data/processed/sci/chunks.json")),
             vectors_path=Path(os.getenv("EDUSARTHI_VECTORS", "data/processed/sci/vectors_e5.json")),
             cache_dir=Path(os.getenv("EDUSARTHI_CACHE", "data/model_cache")),
-            ollama_model=os.getenv("EDUSARTHI_OLLAMA_MODEL", "llama3.2:3b"),
+            ollama_model=os.getenv("EDUSARTHI_OLLAMA_MODEL", "qwen2.5:7b"),
             top_k=int(os.getenv("EDUSARTHI_TOP_K", "5")),
         )
 
