@@ -1,34 +1,70 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { askQuestion } from "./api.js";
+import { loadChats, makeChatId, saveChats } from "./chatStore.js";
 import Message from "./components/Message.jsx";
+import Sidebar from "./components/Sidebar.jsx";
+
+const TITLE_LENGTH = 40
 
 export default function App() {
-  const [messages, setMessages] = useState([]);
+  const [chats, setChats] = useState(() => loadChats());
+  const [activeId, setActiveId] = useState(null); // null means a new, empty chat
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    saveChats(chats);
+  }, [chats]);
+
+  const sortedChats = [...chats].sort((a, b) => b.updatedAt - a.updatedAt);
+  const activeChat = chats.find((chat) => chat.id === activeId) ?? null;
+  const messages = activeChat ? activeChat.messages : [];
+
+  function addMessage(chatId, message) {
+    setChats((previous) =>
+      previous.map((chat) =>
+        chat.id === chatId
+          ? { ...chat, messages: [...chat.messages, message], updatedAt: Date.now() }
+          : chat
+      )
+    );
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
     const text = question.trim();
     if (!text || loading) return;
 
-    setMessages((previous) => [...previous, { role: "student", text }]);
+    let chatId = activeId;
+    const studentMessage = { role: "student", text };
+    if (chatId === null) {
+      chatId = makeChatId();
+      const newChat = {
+        id: chatId,
+        title: text.slice(0, TITLE_LENGTH),
+        messages: [studentMessage],
+        updatedAt: Date.now(),
+      };
+      setChats((previous) => [newChat, ...previous]);
+      setActiveId(chatId);
+    } else {
+      addMessage(chatId, studentMessage);
+    }
+
     setQuestion("");
     setError("");
     setLoading(true);
 
     try {
       const result = await askQuestion(text);
-      setMessages((previous) => [
-        ...previous,
-        {
-          role: "assistant",
-          text: result.answer,
-          found: result.found,
-          citations: result.citations,
-        },
-      ]);
+      addMessage(chatId, {
+        role: "assistant",
+        text: result.answer,
+        found: result.found,
+        citations: result.citations,
+      });
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -36,59 +72,98 @@ export default function App() {
     }
   }
 
-  return (
-    <div className="mx-auto flex h-dvh max-w-2xl flex-col px-4">
-      <header className="border-b border-neutral-200 py-4">
-        <h1 className="text-lg font-semibold tracking-tight text-neutral-900">EduSarthi</h1>
-        <p className="text-sm text-neutral-500">
-          Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
-        </p>
-      </header>
+  function startNewChat() {
+    setActiveId(null);
+    setError("");
+    setSidebarOpen(false);
+  }
 
-      <main className="flex-1 space-y-6 overflow-y-auto py-6" aria-live="polite">
-        {messages.length === 0 && (
-          <div className="pt-16 text-center">
-            <p className="text-base text-neutral-900">Ask a question about the textbook.</p>
-            <p className="mt-2 text-sm text-neutral-500">
-              For example: How were elements arranged in the periodic table?
+  function selectChat(id) {
+    setActiveId(id);
+    setError("");
+    setSidebarOpen(false);
+  }
+
+  function deleteChat(id) {
+    setChats((previous) => previous.filter((chat) => chat.id !== id));
+    if (activeId === id) setActiveId(null);
+  }
+
+  return (
+    <div className="flex h-dvh bg-white">
+      <Sidebar
+        chats={sortedChats}
+        activeId={activeId}
+        open={sidebarOpen}
+        onNew={startNewChat}
+        onSelect={selectChat}
+        onDelete={deleteChat}
+        onClose={() => setSidebarOpen(false)}
+      />
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open chat history"
+            className="min-h-11 rounded-lg px-2 text-neutral-900 hover:bg-neutral-100 md:hidden"
+          >
+            ☰
+          </button>
+          <div className="min-w-0">
+            <h1 className="text-lg font-semibold tracking-tight text-neutral-900">EduSarthi</h1>
+            <p className="truncate text-sm text-neutral-500">
+              Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
             </p>
           </div>
-        )}
-        {messages.map((message, index) => (
-          <Message key={index} {...message} />
-        ))}
-        {loading && <p className="text-sm text-neutral-500">Searching the textbook…</p>}
-        {error && (
-          <p role="alert" className="border-l-2 border-neutral-900 pl-3 text-sm text-neutral-900">
-            {error}
-          </p>
-        )}
-      </main>
+        </header>
 
-      <form
-        onSubmit={handleSubmit}
-        className="flex gap-2 border-t border-neutral-200 bg-white py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-      >
-        <label htmlFor="question" className="sr-only">
-          Your question
-        </label>
-        <input
-          id="question"
-          value={question}
-          onChange={(event) => setQuestion(event.target.value)}
-          maxLength={500}
-          placeholder="Type your question"
-          autoComplete="off"
-          className="min-h-11 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
-        />
-        <button
-          type="submit"
-          disabled={loading || question.trim().length < 3}
-          className="min-h-11 rounded-lg bg-neutral-900 px-5 text-base font-medium text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
+        <main className="mx-auto w-full max-w-2xl flex-1 space-y-6 overflow-y-auto px-4 py-6" aria-live="polite">
+          {messages.length === 0 && (
+            <div className="pt-16 text-center">
+              <p className="text-base text-neutral-900">Ask a question about the textbook.</p>
+              <p className="mt-2 text-sm text-neutral-500">
+                For example: How were elements arranged in the periodic table?
+              </p>
+            </div>
+          )}
+          {messages.map((message, index) => (
+            <Message key={index} {...message} />
+          ))}
+          {loading && <p className="text-sm text-neutral-500">Searching the textbook…</p>}
+          {error && (
+            <p role="alert" className="border-l-2 border-neutral-900 pl-3 text-sm text-neutral-900">
+              {error}
+            </p>
+          )}
+        </main>
+
+        <form
+          onSubmit={handleSubmit}
+          className="mx-auto flex w-full max-w-2xl gap-2 border-t border-neutral-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
-          Ask
-        </button>
-      </form>
+          <label htmlFor="question" className="sr-only">
+            Your question
+          </label>
+          <input
+            id="question"
+            value={question}
+            onChange={(event) => setQuestion(event.target.value)}
+            maxLength={500}
+            placeholder="Type your question"
+            autoComplete="off"
+            className="min-h-11 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={loading || question.trim().length < 3}
+            className="min-h-11 rounded-lg bg-neutral-900 px-5 text-base font-medium text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
+          >
+            Ask
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
