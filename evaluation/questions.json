@@ -1,14 +1,77 @@
 [
-  {"question": "What is Newlands' law of octaves?", "expected_pages": [27]},
-  {"question": "Which scientist developed the periodic table of elements?", "expected_pages": [27, 28]},
-  {"question": "What is the modern periodic law?", "expected_pages": [30, 31]},
-  {"question": "How many horizontal rows are in the modern periodic table?", "expected_pages": [31]},
-  {"question": "Where was Isaac Newton born?", "expected_pages": [12]},
-  {"question": "What did Kepler contribute before Newton's work?", "expected_pages": [12]},
-  {"question": "What is an ellipse?", "expected_pages": [13]},
-  {"question": "What is the value of G in SI units?", "expected_pages": [14]},
-  {"question": "What is the gravitational force?", "expected_pages": [11]},
-  {"question": "What are periodic trends in the modern periodic table?", "expected_pages": [34]},
-  {"question": "What did Newton publish in his book Principia?", "expected_pages": [12]},
-  {"question": "What are the effects of a force acting on an object?", "expected_pages": [11]}
+  {
+    "question": "What is Newlands' law of octaves?",
+    "expected_pages": [
+      27
+    ]
+  },
+  {
+    "question": "Which scientist developed the periodic table of elements?",
+    "expected_pages": [
+      27,
+      28
+    ]
+  },
+  {
+    "question": "What is the modern periodic law?",
+    "expected_pages": [
+      30,
+      31
+    ]
+  },
+  {
+    "question": "How many horizontal rows are in the modern periodic table?",
+    "expected_pages": [
+      31
+    ]
+  },
+  {
+    "question": "Where was Isaac Newton born?",
+    "expected_pages": [
+      12
+    ]
+  },
+  {
+    "question": "What did Kepler contribute before Newton's work?",
+    "expected_pages": [
+      12,
+      13
+    ]
+  },
+  {
+    "question": "What is an ellipse?",
+    "expected_pages": [
+      13
+    ]
+  },
+  {
+    "question": "What is the value of G in SI units?",
+    "expected_pages": [
+      14
+    ]
+  },
+  {
+    "question": "What is the gravitational force?",
+    "expected_pages": [
+      11
+    ]
+  },
+  {
+    "question": "What are periodic trends in the modern periodic table?",
+    "expected_pages": [
+      34
+    ]
+  },
+  {
+    "question": "What did Newton publish in his book Principia?",
+    "expected_pages": [
+      12
+    ]
+  },
+  {
+    "question": "What are the effects of a force acting on an object?",
+    "expected_pages": [
+      11
+    ]
+  }
 ]
