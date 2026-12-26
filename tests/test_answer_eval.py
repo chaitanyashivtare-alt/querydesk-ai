@@ -31,3 +31,7 @@ def test_citation_only_answer_has_no_content():
 
 def test_real_sentence_has_content():
     assert has_content("Newton was born in England in 1642 [S1].")
+
+
+def test_short_number_answer_has_content():
+    assert has_content("7 [S1]")

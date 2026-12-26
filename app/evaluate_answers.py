@@ -17,13 +17,12 @@ from querydesk.retrieval.evaluate import load_questions
 from .service import Settings, load_answerer
 
 PREVIEW_CHARS = 200
-MIN_ANSWER_CHARS = 15
 _CITATION = re.compile(r"\[S\d+\]|\(lesson [^)]*\)")
 
 
 def has_content(text: str) -> bool:
-    """True if the answer says something besides citations such as [S1]."""
-    return len(_CITATION.sub("", text).strip()) >= MIN_ANSWER_CHARS
+    """True if the answer has words or numbers besides citations such as [S1]."""
+    return bool(re.search(r"\w", _CITATION.sub("", text)))
 
 
 def score(found: bool, cited_pages: set[int], expected_pages: tuple[int, ...]) -> str:
