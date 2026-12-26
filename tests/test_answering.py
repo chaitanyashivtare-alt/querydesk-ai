@@ -102,3 +102,15 @@ def test_top_k_limits_the_passages_sent_to_the_model():
 
 def test_parse_citations_separates_valid_and_invalid_numbers():
     assert parse_citations("[S2] [S2] [S0] [S5]", 2) == ([2], [0, 5])
+
+
+def test_english_question_gets_english_instruction():
+    from querydesk.answering.prompt import answer_language
+
+    assert answer_language("What is an ellipse?") == "Write the answer in English."
+
+
+def test_marathi_question_gets_marathi_instruction():
+    from querydesk.answering.prompt import answer_language
+
+    assert answer_language("आधुनिक इतिहासलेखन म्हणजे काय?") == "Write the answer in Marathi."
