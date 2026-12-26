@@ -15,6 +15,8 @@ import difflib
 import re
 from dataclasses import dataclass
 
+from .text_digits import to_ascii_digits
+
 # A contents entry: number, title, dot leaders, then the page number.
 _CONTENTS_ENTRY = re.compile(r"(\d{1,2})\.\s+(.+?)\s*\.{3,}\s*\d+", re.DOTALL)
 # A numbered item in the body. The space after the dot is optional, because
@@ -51,6 +53,7 @@ def find_contents_entries(raw_pages: list[str]) -> list[ContentsEntry]:
 
 def find_heading_entries(page_text: str, entries: list[ContentsEntry]) -> list[ContentsEntry]:
     """Return the contents entries whose heading appears on this page, in page order."""
+    page_text = to_ascii_digits(page_text)
     by_number = {entry.number: entry for entry in entries}
     found: list[ContentsEntry] = []
     for match in _NUMBERED_LINE.finditer(page_text):
@@ -89,6 +92,7 @@ def assign_lessons(
 
 
 def _parse_contents_page(page_text: str) -> list[ContentsEntry]:
+    page_text = to_ascii_digits(page_text)
     entries = []
     for match in _CONTENTS_ENTRY.finditer(page_text):
         title = " ".join(match.group(2).split())
