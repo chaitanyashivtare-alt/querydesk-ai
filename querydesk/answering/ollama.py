@@ -29,12 +29,21 @@ class OllamaLLM:
         self._client = client or httpx.Client(base_url=base_url, timeout=timeout)
 
     def generate(self, prompt: str) -> str:
+        return self._send(prompt, json_mode=False)
+
+    def generate_json(self, prompt: str) -> str:
+        """Like generate, but Ollama guarantees the reply is valid JSON."""
+        return self._send(prompt, json_mode=True)
+
+    def _send(self, prompt: str, json_mode: bool) -> str:
         body = {
             "model": self.model,
             "prompt": prompt,
             "stream": False,  # return one complete reply, not a stream of pieces
             "options": {"temperature": 0},  # same question, same answer every time
         }
+        if json_mode:
+            body["format"] = "json"
         try:
             response = self._client.post("/api/generate", json=body)
             response.raise_for_status()

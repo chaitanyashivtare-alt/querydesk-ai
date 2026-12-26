@@ -202,3 +202,26 @@ def test_generate_quiz_raises_for_lesson_without_passages():
     with pytest.raises(ValueError):
         generate_quiz([make_chunk(page=20)], "9", llm)
     assert llm.prompts == []
+
+
+class FakeJsonLLM(FakeLLM):
+    def __init__(self, reply: str) -> None:
+        super().__init__(reply)
+        self.json_prompts: list[str] = []
+
+    def generate_json(self, prompt: str) -> str:
+        self.json_prompts.append(prompt)
+        return self.reply
+
+
+def test_generate_quiz_uses_json_mode_when_available():
+    llm = FakeJsonLLM(json.dumps([item()]))
+    questions = generate_quiz([make_chunk(page=20)], "2", llm, rng=random.Random(1))
+    assert len(questions) == 1
+    assert len(llm.json_prompts) == 1
+    assert llm.prompts == []
+
+
+def test_reply_wrapped_in_object_is_accepted():
+    reply = json.dumps({"questions": [item()]})
+    assert len(parse_quiz_reply(reply, passages_for_test())) == 1

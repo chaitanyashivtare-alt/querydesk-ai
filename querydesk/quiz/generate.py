@@ -158,7 +158,10 @@ def generate_quiz(
     the model produced no valid questions.
     """
     passages = select_passages(chunks, lesson_number)
-    reply = llm.generate(build_quiz_prompt(passages, count))
+    prompt = build_quiz_prompt(passages, count)
+    # Ask for JSON output when the model client supports it, so the reply always parses.
+    ask = getattr(llm, "generate_json", None) or llm.generate
+    reply = ask(prompt)
     questions = parse_quiz_reply(reply, passages)[:count]
     shuffler = rng or random.Random()
     return [shuffle_options(question, shuffler) for question in questions]
