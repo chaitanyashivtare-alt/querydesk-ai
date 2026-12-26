@@ -94,6 +94,8 @@ def test_prompt_numbers_passages_and_asks_for_count():
     assert "[Passage 2] (page 21)" in prompt
     assert "exactly 5 questions" in prompt
     assert "outside knowledge" in prompt
+    assert "topic title" in prompt
+    assert "wording or a fact stated in the passage" in prompt
 
 
 # --- parse_quiz_reply --------------------------------------------------------

@@ -61,8 +61,13 @@ def build_quiz_prompt(passages: list[ChunkRecord], count: int) -> str:
     return (
         "You write multiple-choice questions for a Class 10 student, using only the passages below.\n"
         f"Write exactly {count} questions. Each question has exactly 4 different options and one correct option.\n"
-        "Only use facts stated in the passages. Do not use outside knowledge.\n"
-        "Set \"passage\" to the number of the passage the answer comes from.\n"
+        "Rules:\n"
+        "- Each question must be a complete sentence or a question that a student can answer from the passage. "
+        "Do not write a topic title or a heading as a question.\n"
+        "- The correct option must use the wording or a fact stated in the passage.\n"
+        "- The three wrong options must be clearly wrong according to the passage, and must not also be correct.\n"
+        "- Do not ask about things the passages do not state. Do not use outside knowledge.\n"
+        "- Set \"passage\" to the number of the passage the answer comes from.\n"
         "Reply with only a JSON list, no other text. Each item looks like this:\n"
         '{"question": "...", "options": ["...", "...", "...", "..."], '
         '"correct_index": 0, "passage": 1}\n\n'
