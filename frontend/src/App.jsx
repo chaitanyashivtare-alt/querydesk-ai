@@ -90,7 +90,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-dvh bg-white">
+    <div className="flex h-dvh bg-neutral-950">
       <Sidebar
         chats={sortedChats}
         activeId={activeId}
@@ -102,18 +102,18 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3">
+        <header className="flex items-center gap-3 border-b border-neutral-800 px-4 py-3">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open chat history"
-            className="min-h-11 rounded-lg px-2 text-neutral-900 hover:bg-neutral-100 md:hidden"
+            className="min-h-11 rounded-lg px-2 text-neutral-100 hover:bg-neutral-800 md:hidden"
           >
             ☰
           </button>
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold tracking-tight text-neutral-900">EduSarthi</h1>
-            <p className="truncate text-sm text-neutral-500">
+            <h1 className="text-lg font-semibold tracking-tight text-neutral-100">EduSarthi</h1>
+            <p className="truncate text-sm text-neutral-400">
               Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
             </p>
           </div>
@@ -122,8 +122,8 @@ export default function App() {
         <main className="mx-auto w-full max-w-2xl flex-1 space-y-6 overflow-y-auto px-4 py-6" aria-live="polite">
           {messages.length === 0 && (
             <div className="pt-16 text-center">
-              <p className="text-base text-neutral-900">Ask a question about the textbook.</p>
-              <p className="mt-2 text-sm text-neutral-500">
+              <p className="text-base text-neutral-100">Ask a question about the textbook.</p>
+              <p className="mt-2 text-sm text-neutral-400">
                 For example: How were elements arranged in the periodic table?
               </p>
             </div>
@@ -131,9 +131,9 @@ export default function App() {
           {messages.map((message, index) => (
             <Message key={index} {...message} />
           ))}
-          {loading && <p className="text-sm text-neutral-500">Searching the textbook…</p>}
+          {loading && <p className="text-sm text-neutral-400">Searching the textbook…</p>}
           {error && (
-            <p role="alert" className="border-l-2 border-neutral-900 pl-3 text-sm text-neutral-900">
+            <p role="alert" className="border-l-2 border-neutral-100 pl-3 text-sm text-neutral-100">
               {error}
             </p>
           )}
@@ -141,7 +141,7 @@ export default function App() {
 
         <form
           onSubmit={handleSubmit}
-          className="mx-auto flex w-full max-w-2xl gap-2 border-t border-neutral-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          className="mx-auto flex w-full max-w-2xl gap-2 border-t border-neutral-800 bg-neutral-950 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
           <label htmlFor="question" className="sr-only">
             Your question
@@ -153,12 +153,12 @@ export default function App() {
             maxLength={500}
             placeholder="Type your question"
             autoComplete="off"
-            className="min-h-11 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+            className="min-h-11 flex-1 rounded-lg border border-neutral-700 bg-neutral-950 px-3 text-base text-neutral-100 placeholder:text-neutral-400 focus:border-neutral-100 focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading || question.trim().length < 3}
-            className="min-h-11 rounded-lg bg-neutral-900 px-5 text-base font-medium text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
+            className="min-h-11 rounded-lg bg-neutral-100 px-5 text-base font-medium text-neutral-100 disabled:cursor-not-allowed disabled:bg-neutral-700"
           >
             Ask
           </button>

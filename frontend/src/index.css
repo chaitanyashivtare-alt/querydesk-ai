@@ -4,6 +4,6 @@
 
 /* Devanagari fallbacks so Marathi text displays on Windows and Android. */
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  @apply bg-neutral-950 text-neutral-100 antialiased;
   font-family: system-ui, "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif;
 }
