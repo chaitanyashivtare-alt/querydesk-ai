@@ -37,32 +37,38 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6">
-      <header className="mb-4">
-        <h1 className="text-2xl font-bold text-slate-900">EduSarthi</h1>
-        <p className="text-sm text-slate-600">
-          Ask about Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
+    <div className="mx-auto flex h-dvh max-w-2xl flex-col px-4">
+      <header className="border-b border-neutral-200 py-4">
+        <h1 className="text-lg font-semibold tracking-tight text-neutral-900">EduSarthi</h1>
+        <p className="text-sm text-neutral-500">
+          Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
         </p>
       </header>
 
-      <main className="flex-1 space-y-4 overflow-y-auto pb-4" aria-live="polite">
+      <main className="flex-1 space-y-6 overflow-y-auto py-6" aria-live="polite">
         {messages.length === 0 && (
-          <p className="rounded-xl bg-white px-4 py-6 text-center text-slate-500 ring-1 ring-slate-200">
-            Try: "How were elements arranged in the periodic table?"
-          </p>
+          <div className="pt-16 text-center">
+            <p className="text-base text-neutral-900">Ask a question about the textbook.</p>
+            <p className="mt-2 text-sm text-neutral-500">
+              For example: How were elements arranged in the periodic table?
+            </p>
+          </div>
         )}
         {messages.map((message, index) => (
           <Message key={index} {...message} />
         ))}
-        {loading && <p className="text-sm text-slate-500">Searching the textbook and writing an answer…</p>}
+        {loading && <p className="text-sm text-neutral-500">Searching the textbook…</p>}
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700 ring-1 ring-red-200">
+          <p role="alert" className="border-l-2 border-neutral-900 pl-3 text-sm text-neutral-900">
             {error}
           </p>
         )}
       </main>
 
-      <form onSubmit={handleSubmit} className="sticky bottom-0 flex gap-2 bg-slate-50 pt-2">
+      <form
+        onSubmit={handleSubmit}
+        className="flex gap-2 border-t border-neutral-200 bg-white py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      >
         <label htmlFor="question" className="sr-only">
           Your question
         </label>
@@ -72,12 +78,13 @@ export default function App() {
           onChange={(event) => setQuestion(event.target.value)}
           maxLength={500}
           placeholder="Type your question"
-          className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2 shadow-sm focus:border-indigo-500 focus:outline-none"
+          autoComplete="off"
+          className="min-h-11 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading || question.trim().length < 3}
-          className="rounded-xl bg-indigo-600 px-5 py-2 font-medium text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-11 rounded-lg bg-neutral-900 px-5 text-base font-medium text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
         >
           Ask
         </button>
