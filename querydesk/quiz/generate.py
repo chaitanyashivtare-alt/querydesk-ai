@@ -16,7 +16,7 @@ from querydesk.answering.llm import LLM
 from querydesk.ingestion.models import ChunkRecord
 
 OPTION_COUNT = 4
-DEFAULT_MAX_PASSAGES = 12
+DEFAULT_MAX_PASSAGES = 6  # fewer passages keeps the prompt small enough for a laptop CPU
 _JSON_ARRAY = re.compile(r"\[.*\]", re.DOTALL)
 
 

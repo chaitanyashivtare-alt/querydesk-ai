@@ -47,6 +47,10 @@ class OllamaLLM:
         try:
             response = self._client.post("/api/generate", json=body)
             response.raise_for_status()
+        except httpx.TimeoutException as error:
+            raise LLMUnavailableError(
+                "The local model took too long to answer. Try again, or ask for fewer questions."
+            ) from error
         except httpx.ConnectError as error:
             raise LLMUnavailableError(
                 "Ollama is not running. Start the Ollama app, then try again."
