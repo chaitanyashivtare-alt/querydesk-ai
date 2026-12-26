@@ -77,3 +77,22 @@ def test_invalid_parameters_raise_value_error():
         BM25Index(CHUNKS, b=1.5)
     with pytest.raises(ValueError):
         BM25Index(CHUNKS).search("energy", top_k=0)
+
+
+def test_marathi_words_stay_whole():
+    from querydesk.retrieval.bm25 import tokenize
+
+    assert tokenize("आधुनिक इतिहासलेखनाची चार प्रमुख वैशिष्ट्ये") == [
+        "आधुनिक",
+        "इतिहासलेखनाची",
+        "चार",
+        "प्रमुख",
+        "वैशिष्ट्ये",
+    ]
+
+
+def test_marathi_danda_is_dropped_and_english_unchanged():
+    from querydesk.retrieval.bm25 import tokenize
+
+    assert tokenize("पहिला भाग।") == ["पहिला", "भाग"]
+    assert tokenize("Newlands' law, 1866!") == ["newlands", "law", "1866"]

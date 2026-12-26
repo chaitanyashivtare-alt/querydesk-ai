@@ -16,7 +16,9 @@ from typing import Iterable
 
 from querydesk.ingestion.models import ChunkRecord
 
-_WORD = re.compile(r"\w+")
+# \w does not include Devanagari vowel signs, so Marathi words would be broken into
+# fragments. The Devanagari block is added, except the danda marks (U+0964, U+0965).
+_WORD = re.compile(r"[\w\u0900-\u0963\u0966-\u097F]+")
 
 
 def tokenize(text: str) -> list[str]:
