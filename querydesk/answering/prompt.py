@@ -8,8 +8,10 @@ from querydesk.ingestion.models import ChunkRecord
 NOT_IN_TEXTBOOK = "NOT_IN_TEXTBOOK"
 
 INSTRUCTIONS = (
-    "You are a study assistant for Class 10 Science students. "
+    "You are a study assistant for Class 10 students. "
     "Answer the student's question using ONLY the numbered sources below. "
+    "Write the answer in the same language as the student's question: "
+    "if the question is in Marathi, answer in Marathi. "
     "After each statement, cite the source it came from, like [S1]. "
     f"If the sources do not contain the answer, reply with exactly {NOT_IN_TEXTBOOK} and nothing else."
 )
