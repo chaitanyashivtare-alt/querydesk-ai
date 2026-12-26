@@ -19,6 +19,7 @@ from querydesk.retrieval.search import retrieve
 from querydesk.retrieval.store import load_chunks
 from querydesk.retrieval.vector_store import load_vectors
 from querydesk.ingestion.models import ChunkRecord
+from querydesk.quiz.generate import QuizQuestion, generate_quiz
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,25 @@ class TextbookAnswerer:
             )
 
         return answer_question(question, search, self._llm, top_k=self._top_k)
+
+    def lessons(self) -> list[dict]:
+        """List the lessons found in the textbook, in chapter order."""
+        titles: dict[str, str] = {}
+        counts: dict[str, int] = {}
+        for chunk in self._chunks:
+            if not chunk.chapter_number:
+                continue
+            titles.setdefault(chunk.chapter_number, chunk.chapter_title or "")
+            counts[chunk.chapter_number] = counts.get(chunk.chapter_number, 0) + 1
+        ordered = sorted(titles, key=lambda number: (not number.isdigit(), int(number) if number.isdigit() else 0, number))
+        return [
+            {"number": number, "title": titles[number], "passages": counts[number]}
+            for number in ordered
+        ]
+
+    def quiz(self, lesson_number: str, count: int) -> list[QuizQuestion]:
+        """Generate valid multiple-choice questions for one lesson. Raises ValueError if the lesson is unknown."""
+        return generate_quiz(self._chunks, lesson_number, self._llm, count=count)
 
 
 def load_answerer(settings: Settings) -> TextbookAnswerer:
