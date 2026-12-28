@@ -5,5 +5,26 @@
     "subject": "science",
     "chunks": "data/processed/sci/chunks.json",
     "vectors": "data/processed/sci/vectors_e5.json"
+  },
+  {
+    "id": "maths",
+    "title": "Maths",
+    "subject": "maths",
+    "chunks": "data/processed/maths/chunks.json",
+    "vectors": "data/processed/maths/vectors_e5.json"
+  },
+  {
+    "id": "history",
+    "title": "History",
+    "subject": "history",
+    "chunks": "data/processed/history/chunks.json",
+    "vectors": "data/processed/history/vectors_e5.json"
+  },
+  {
+    "id": "geography",
+    "title": "Geography",
+    "subject": "geography",
+    "chunks": "data/processed/geography/chunks.json",
+    "vectors": "data/processed/geography/vectors_e5.json"
   }
 ]
