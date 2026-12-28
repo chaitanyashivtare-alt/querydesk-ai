@@ -123,3 +123,15 @@ def solve_math(question: str, passages: list[ChunkRecord], llm: LLM) -> Solution
     prompt = build_solve_prompt(question, passages)
     ask = getattr(llm, "generate_json", None) or llm.generate
     return parse_solution(ask(prompt), passages)
+
+
+def format_solution(solution: Solution) -> str:
+    """Write the steps as plain text, one step per paragraph, ending with the final answer."""
+    lines: list[str] = []
+    for number, step in enumerate(solution.steps, start=1):
+        lines.append(f"Step {number}: {step.explanation}")
+        if step.expression is not None and step.result is not None:
+            lines.append(f"    {step.expression} = {step.result}")
+        lines.append("")
+    lines.append(f"Answer: {solution.final_answer}")
+    return "\n".join(lines)

@@ -1,7 +1,7 @@
 import json
 
 from querydesk.ingestion.models import ChunkRecord
-from querydesk.math.solver import build_solve_prompt, parse_solution, solve_math
+from querydesk.math.solver import build_solve_prompt, format_solution, parse_solution, solve_math
 
 
 def passage(page: int) -> ChunkRecord:
@@ -95,3 +95,11 @@ def test_prompt_contains_passages_and_rules():
     prompt = build_solve_prompt("What is F?", PASSAGES)
     assert "[Passage 1] (page 12)" in prompt
     assert "Do not work out the answer yourself" in prompt
+
+
+def test_format_solution_shows_each_step_and_the_answer():
+    solution = parse_solution(reply(), PASSAGES)
+    text = format_solution(solution)
+    assert "Step 1: Use F = m × a." in text
+    assert "    5 * 9.8 = 49" in text
+    assert text.endswith("Answer: The force is 49 N.")
