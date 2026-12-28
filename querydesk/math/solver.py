@@ -14,6 +14,7 @@ from querydesk.answering.llm import LLM
 from querydesk.ingestion.models import ChunkRecord
 
 from .calc import CalculationError, evaluate, format_number
+from .symbolic import SymbolicError, check_identity, check_solve
 
 MAX_STEPS = 12
 
@@ -23,6 +24,7 @@ class Step:
     explanation: str
     expression: str | None
     result: str | None  # the calculated value, already formatted
+    detail: str | None = None  # checked algebra, shown on its own line
 
 
 @dataclass(frozen=True)
@@ -42,10 +44,16 @@ def build_solve_prompt(question: str, passages: list[ChunkRecord]) -> str:
         "following the textbook's method and formula.\n"
         "Reply with only JSON in this form:\n"
         '{"steps": [{"explanation": "...", "expression": "5 * 9.8"}], "final_answer": "...", "passage": 1}\n'
+        "Each step may use one of these fields instead of \"expression\":\n"
+        '- "identity": an equation that is true for every value of the letters, '
+        'e.g. "(x - 7)^2 = x^2 - 14*x + 49"\n'
+        '- "solve": {"equation": "...", "solve_for": "y", "result": "x - 2"} '
+        "where solving the equation for the letter gives the result\n"
         "Rules:\n"
         "- Each step explains one idea in one short sentence.\n"
         "- Put any arithmetic in \"expression\", using only numbers, + - * / ^, brackets and sqrt(...). "
         "Use null when a step has no arithmetic.\n"
+        "- Use single lowercase letters for unknowns. Use * for multiplication.\n"
         "- Do not work out the answer yourself. Write the expression and leave out the result.\n"
         "- The last step gives the final answer, with units.\n"
         "- \"passage\" is the number of the passage the formula came from.\n\n"
@@ -79,6 +87,36 @@ def _whole_number(value: object) -> int | None:
     return value
 
 
+def _present(value: object) -> object:
+    """Treat null and blank text as missing."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    return value
+
+
+def _check_algebra_step(raw: dict, explanation: str) -> Step | None:
+    """Check an identity or solve step with sympy. None if it is invalid."""
+    identity = _present(raw.get("identity"))
+    solve = _present(raw.get("solve"))
+    try:
+        if identity is not None:
+            if not isinstance(identity, str) or not check_identity(identity):
+                return None
+            return Step(explanation, None, None, detail=f"{identity.strip()}  (true for every value)")
+        if not isinstance(solve, dict):
+            return None
+        equation = _text(solve.get("equation"))
+        variable = _text(solve.get("solve_for"))
+        result = _text(solve.get("result"))
+        if equation is None or variable is None or result is None:
+            return None
+        if not check_solve(equation, variable, result):
+            return None
+        return Step(explanation, None, None, detail=f"{variable} = {result}  (solving {equation})")
+    except SymbolicError:
+        return None
+
+
 def parse_solution(reply: str, passages: list[ChunkRecord]) -> Solution | None:
     """Check the model's reply. Return None unless every step is valid."""
     data = _load_object(reply)
@@ -99,8 +137,17 @@ def parse_solution(reply: str, passages: list[ChunkRecord]) -> Solution | None:
         explanation = _text(raw.get("explanation"))
         if explanation is None:
             return None
-        expression = raw.get("expression")
-        if expression is None or (isinstance(expression, str) and not expression.strip()):
+        kinds = [name for name in ("expression", "identity", "solve") if _present(raw.get(name)) is not None]
+        if len(kinds) > 1:
+            return None
+        if kinds and kinds[0] != "expression":
+            algebra = _check_algebra_step(raw, explanation)
+            if algebra is None:
+                return None
+            steps.append(algebra)
+            continue
+        expression = _present(raw.get("expression"))
+        if expression is None:
             steps.append(Step(explanation, None, None))
             continue
         if not isinstance(expression, str):
@@ -130,7 +177,9 @@ def format_solution(solution: Solution) -> str:
     lines: list[str] = []
     for number, step in enumerate(solution.steps, start=1):
         lines.append(f"Step {number}: {step.explanation}")
-        if step.expression is not None and step.result is not None:
+        if step.detail is not None:
+            lines.append(f"    {step.detail}")
+        elif step.expression is not None and step.result is not None:
             lines.append(f"    {step.expression} = {step.result}")
         lines.append("")
     lines.append(f"Answer: {solution.final_answer}")
