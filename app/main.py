@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from querydesk.answering.ollama import LLMUnavailableError
 
-from .service import Settings, TextbookAnswerer, load_answerer
+from .service import Library, Settings, load_library
 
 app = FastAPI(
     title="QueryDesk AI – EduSarthi",
@@ -16,6 +16,13 @@ app = FastAPI(
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
+    book_id: str | None = None
+
+
+class BookOut(BaseModel):
+    id: str
+    title: str
+    subject: str
 
 
 class CitationOut(BaseModel):
@@ -57,10 +64,10 @@ def health() -> dict[str, str]:
 
 
 @lru_cache
-def get_answerer() -> TextbookAnswerer:
-    """Load the textbook data once. Failed loads are not cached, so a fix takes effect on the next request."""
+def get_answerer() -> Library:
+    """Load all books once. Failed loads are not cached, so a fix takes effect on the next request."""
     try:
-        return load_answerer(Settings.from_env())
+        return load_library(Settings.from_env())
     except (FileNotFoundError, ValueError) as error:
         raise HTTPException(
             status_code=503,
@@ -68,10 +75,21 @@ def get_answerer() -> TextbookAnswerer:
         ) from error
 
 
+def _unknown_book(book_id: str | None) -> HTTPException:
+    return HTTPException(status_code=404, detail=f"Book '{book_id}' was not found.")
+
+
+@app.get("/books", response_model=list[BookOut])
+def books(answerer: Library = Depends(get_answerer)) -> list[BookOut]:
+    return [BookOut(id=info.id, title=info.title, subject=info.subject) for info in answerer.books()]
+
+
 @app.post("/ask", response_model=AskResponse)
-def ask(request: AskRequest, answerer: TextbookAnswerer = Depends(get_answerer)) -> AskResponse:
+def ask(request: AskRequest, answerer: Library = Depends(get_answerer)) -> AskResponse:
     try:
-        result = answerer.ask(request.question)
+        result = answerer.ask(request.question, request.book_id)
+    except KeyError as error:
+        raise _unknown_book(request.book_id) from error
     except LLMUnavailableError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
     return AskResponse(
@@ -92,18 +110,28 @@ def ask(request: AskRequest, answerer: TextbookAnswerer = Depends(get_answerer))
 
 
 @app.get("/lessons", response_model=list[LessonOut])
-def lessons(answerer: TextbookAnswerer = Depends(get_answerer)) -> list[LessonOut]:
-    return [LessonOut(**lesson) for lesson in answerer.lessons()]
+def lessons(
+    book_id: str | None = Query(default=None),
+    answerer: Library = Depends(get_answerer),
+) -> list[LessonOut]:
+    try:
+        found = answerer.lessons(book_id)
+    except KeyError as error:
+        raise _unknown_book(book_id) from error
+    return [LessonOut(**lesson) for lesson in found]
 
 
 @app.get("/quiz/{lesson_number}", response_model=QuizResponse)
 def quiz(
     lesson_number: str,
     count: int = Query(default=5, ge=1, le=10),
-    answerer: TextbookAnswerer = Depends(get_answerer),
+    book_id: str | None = Query(default=None),
+    answerer: Library = Depends(get_answerer),
 ) -> QuizResponse:
     try:
-        questions = answerer.quiz(lesson_number, count)
+        questions = answerer.quiz(lesson_number, count, book_id)
+    except KeyError as error:
+        raise _unknown_book(book_id) from error
     except ValueError as error:
         raise HTTPException(status_code=404, detail=f"Lesson {lesson_number} was not found.") from error
     except LLMUnavailableError as error:

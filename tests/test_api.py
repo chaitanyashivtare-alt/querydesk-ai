@@ -6,6 +6,7 @@ pytest.importorskip("httpx")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app, get_answerer  # noqa: E402
+from app.service import BookInfo  # noqa: E402
 from querydesk.answering.answer import FALLBACK_TEXT, Answer  # noqa: E402
 from querydesk.answering.ollama import LLMUnavailableError  # noqa: E402
 from querydesk.ingestion.models import ChunkRecord  # noqa: E402
@@ -29,15 +30,18 @@ class FakeAnswerer:
         self.quiz_result = quiz_result
         self.quiz_error = quiz_error
 
-    def ask(self, question: str) -> Answer:
+    def ask(self, question: str, book_id: str | None = None) -> Answer:
         if self.error:
             raise self.error
         return self.result
 
-    def lessons(self) -> list[dict]:
+    def books(self):
+        return [BookInfo(id="science", title="Science", subject="science")]
+
+    def lessons(self, book_id: str | None = None) -> list[dict]:
         return [{"number": "2", "title": "Periodic Classification of Element", "passages": 1}]
 
-    def quiz(self, lesson_number: str, count: int):
+    def quiz(self, lesson_number: str, count: int, book_id: str | None = None):
         if self.quiz_error:
             raise self.quiz_error
         return self.quiz_result
@@ -144,3 +148,21 @@ def test_quiz_count_out_of_range_is_rejected(client):
     use(FakeAnswerer(quiz_result=[QUIZ_QUESTION]))
     assert client.get("/quiz/2?count=0").status_code == 422
     assert client.get("/quiz/2?count=11").status_code == 422
+
+
+def test_books_lists_available_books(client):
+    use(FakeAnswerer())
+    body = client.get("/books").json()
+    assert body == [{"id": "science", "title": "Science", "subject": "science"}]
+
+
+def test_unknown_book_gives_404():
+    class UnknownBookAnswerer(FakeAnswerer):
+        def ask(self, question, book_id=None):
+            raise KeyError(book_id)
+
+    app.dependency_overrides[get_answerer] = lambda: UnknownBookAnswerer()
+    client = TestClient(app)
+    response = client.post("/ask", json={"question": "How were elements arranged?", "book_id": "nope"})
+    app.dependency_overrides.clear()
+    assert response.status_code == 404

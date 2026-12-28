@@ -1,0 +1,9 @@
+[
+  {
+    "id": "science",
+    "title": "Science and Technology Part 1",
+    "subject": "science",
+    "chunks": "data/processed/sci/chunks.json",
+    "vectors": "data/processed/sci/vectors_e5.json"
+  }
+]
