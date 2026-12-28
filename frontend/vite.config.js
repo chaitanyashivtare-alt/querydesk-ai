@@ -3,12 +3,17 @@ import react from "@vitejs/plugin-react";
 
 // During development, requests to the FastAPI backend are forwarded to it,
 // so the browser never needs CORS settings.
+const backend = "http://127.0.0.1:8000";
+
 export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/ask": "http://127.0.0.1:8000",
-      "/health": "http://127.0.0.1:8000",
+      "/ask": backend,
+      "/books": backend,
+      "/health": backend,
+      "/lessons": backend,
+      "/quiz": backend,
     },
   },
 });
