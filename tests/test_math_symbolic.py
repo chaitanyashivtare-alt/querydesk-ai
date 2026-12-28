@@ -97,11 +97,11 @@ def test_proof_solution_with_identity_and_solve_steps_is_accepted():
     reply = _solution_reply(
         [
             {
-                "explanation": "Equate the squared distances.",
-                "identity": PROOF_EQUATION,
+                "explanation": "Expand both squares on the left.",
+                "identity": "(x - 7)^2 + (y - 1)^2 = x^2 - 14*x + y^2 - 2*y + 50",
             },
             {
-                "explanation": "Expand and simplify to get y in terms of x.",
+                "explanation": "Simplify the equation to get y in terms of x.",
                 "solve": {"equation": PROOF_EQUATION, "solve_for": "y", "result": "x - 2"},
             },
         ]
