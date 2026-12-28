@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
-import { askQuestion } from "./api.js";
+import { askQuestion, getBooks } from "./api.js";
 import { loadChats, makeChatId, saveChats } from "./chatStore.js";
 import Message from "./components/Message.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 
-const TITLE_LENGTH = 40
+const TITLE_LENGTH = 40;
 
 export default function App() {
   const [chats, setChats] = useState(() => loadChats());
   const [activeId, setActiveId] = useState(null); // null means a new, empty chat
+  const [books, setBooks] = useState([]);
+  const [selectedBookId, setSelectedBookId] = useState(null);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -18,9 +20,19 @@ export default function App() {
     saveChats(chats);
   }, [chats]);
 
+  useEffect(() => {
+    getBooks()
+      .then((list) => {
+        setBooks(list);
+        setSelectedBookId((current) => current ?? list[0]?.id ?? null);
+      })
+      .catch(() => setError("The textbook list could not be loaded. Is the backend running?"));
+  }, []);
+
   const sortedChats = [...chats].sort((a, b) => b.updatedAt - a.updatedAt);
   const activeChat = chats.find((chat) => chat.id === activeId) ?? null;
   const messages = activeChat ? activeChat.messages : [];
+  const currentBookId = activeChat?.bookId ?? selectedBookId;
 
   function addMessage(chatId, message) {
     setChats((previous) =>
@@ -38,11 +50,13 @@ export default function App() {
     if (!text || loading) return;
 
     let chatId = activeId;
+    const bookId = currentBookId;
     const studentMessage = { role: "student", text };
     if (chatId === null) {
       chatId = makeChatId();
       const newChat = {
         id: chatId,
+        bookId,
         title: text.slice(0, TITLE_LENGTH),
         messages: [studentMessage],
         updatedAt: Date.now(),
@@ -58,7 +72,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const result = await askQuestion(text);
+      const result = await askQuestion(text, bookId);
       addMessage(chatId, {
         role: "assistant",
         text: result.answer,
@@ -89,6 +103,13 @@ export default function App() {
     if (activeId === id) setActiveId(null);
   }
 
+  function chooseBook(id) {
+    // Changing the book starts a new chat, so one chat always uses one book.
+    setSelectedBookId(id);
+    setActiveId(null);
+    setError("");
+  }
+
   return (
     <div className="flex h-dvh bg-neutral-950">
       <Sidebar
@@ -111,12 +132,26 @@ export default function App() {
           >
             ☰
           </button>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className="text-lg font-semibold tracking-tight text-neutral-100">EduSarthi</h1>
-            <p className="truncate text-sm text-neutral-400">
-              Std X Science and Technology Part 1. Answers come only from the textbook, with page references.
-            </p>
+            <p className="truncate text-sm text-neutral-400">Answers come only from the textbook, with page references.</p>
           </div>
+          <label htmlFor="book" className="sr-only">
+            Textbook
+          </label>
+          <select
+            id="book"
+            value={currentBookId ?? ""}
+            onChange={(event) => chooseBook(event.target.value)}
+            disabled={books.length === 0}
+            className="min-h-11 max-w-[11rem] rounded-lg border border-neutral-700 bg-neutral-950 px-2 text-sm text-neutral-100 focus:border-neutral-100 focus:outline-none"
+          >
+            {books.map((book) => (
+              <option key={book.id} value={book.id}>
+                {book.title}
+              </option>
+            ))}
+          </select>
         </header>
 
         <main className="mx-auto w-full max-w-2xl flex-1 space-y-6 overflow-y-auto px-4 py-6" aria-live="polite">
@@ -158,7 +193,7 @@ export default function App() {
           <button
             type="submit"
             disabled={loading || question.trim().length < 3}
-            className="min-h-11 rounded-lg bg-neutral-100 px-5 text-base font-medium text-neutral-100 disabled:cursor-not-allowed disabled:bg-neutral-700"
+            className="min-h-11 rounded-lg bg-neutral-100 px-5 text-base font-medium text-neutral-950 disabled:cursor-not-allowed disabled:bg-neutral-700 disabled:text-neutral-400"
           >
             Ask
           </button>
