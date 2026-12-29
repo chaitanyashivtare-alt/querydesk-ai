@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { askQuestion, getBooks } from "./api.js";
+import { askFaq, askQuestion, getBooks } from "./api.js";
 import { loadChats, makeChatId, saveChats } from "./chatStore.js";
 import Message from "./components/Message.jsx";
 import Sidebar from "./components/Sidebar.jsx";
@@ -44,6 +44,33 @@ export default function App() {
     );
   }
 
+  // Try the FAQ first for quick answers. If it has no match, or is unavailable, use the textbook.
+  async function answerQuestion(text, bookId) {
+    try {
+      const faq = await askFaq(text, bookId);
+      if (faq.found) {
+        return {
+          text: faq.answer,
+          found: true,
+          source: "faq",
+          citations: [
+            {
+              chunk_id: faq.faq_id,
+              chapter_number: faq.lesson_number,
+              chapter_title: faq.lesson_title,
+              page_number: faq.page_number,
+              text: `Matched FAQ question: ${faq.question}\n\n${faq.answer}`,
+            },
+          ],
+        };
+      }
+    } catch {
+      // The FAQ could not be used. The textbook answer below still works.
+    }
+    const result = await askQuestion(text, bookId);
+    return { text: result.answer, found: result.found, source: "textbook", citations: result.citations };
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     const text = question.trim();
@@ -72,11 +99,12 @@ export default function App() {
     setLoading(true);
 
     try {
-      const result = await askQuestion(text, bookId);
+      const result = await answerQuestion(text, bookId);
       addMessage(chatId, {
         role: "assistant",
-        text: result.answer,
+        text: result.text,
         found: result.found,
+        source: result.source,
         citations: result.citations,
       });
     } catch (requestError) {

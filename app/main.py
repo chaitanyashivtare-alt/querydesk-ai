@@ -1,9 +1,11 @@
+import os
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from querydesk.answering.ollama import LLMUnavailableError
+from querydesk.faq.match import FaqIndex, NltkPreprocessor, load_faqs
 
 from .service import Library, Settings, load_library
 
@@ -17,6 +19,27 @@ app = FastAPI(
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     book_id: str | None = None
+
+
+# The FAQ covers the Science book only. Other books always use the textbook answer.
+FAQ_BOOK_ID = "science"
+DEFAULT_FAQ_PATH = "faqs/science.json"
+
+
+class FaqRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    book_id: str | None = None
+
+
+class FaqOut(BaseModel):
+    found: bool
+    faq_id: str | None = None
+    question: str | None = None
+    answer: str | None = None
+    lesson_number: str | None = None
+    lesson_title: str | None = None
+    page_number: int | None = None
+    score: float | None = None
 
 
 class BookOut(BaseModel):
@@ -75,6 +98,16 @@ def get_answerer() -> Library:
         ) from error
 
 
+@lru_cache
+def get_faq_index() -> FaqIndex:
+    """Load the FAQ once. If it cannot load, the chat falls back to the textbook."""
+    path = os.environ.get("EDUSARTHI_FAQ", DEFAULT_FAQ_PATH)
+    try:
+        return FaqIndex(load_faqs(path), preprocess=NltkPreprocessor())
+    except (OSError, ValueError, RuntimeError) as error:
+        raise HTTPException(status_code=503, detail=f"The FAQ is not ready: {error}") from error
+
+
 def _unknown_book(book_id: str | None) -> HTTPException:
     return HTTPException(status_code=404, detail=f"Book '{book_id}' was not found.")
 
@@ -82,6 +115,26 @@ def _unknown_book(book_id: str | None) -> HTTPException:
 @app.get("/books", response_model=list[BookOut])
 def books(answerer: Library = Depends(get_answerer)) -> list[BookOut]:
     return [BookOut(id=info.id, title=info.title, subject=info.subject) for info in answerer.books()]
+
+
+@app.post("/faq/ask", response_model=FaqOut)
+def faq_ask(request: FaqRequest, index: FaqIndex = Depends(get_faq_index)) -> FaqOut:
+    if request.book_id != FAQ_BOOK_ID:
+        return FaqOut(found=False)
+    match = index.best(request.question)
+    if match is None:
+        return FaqOut(found=False)
+    faq = match.faq
+    return FaqOut(
+        found=True,
+        faq_id=faq.faq_id,
+        question=faq.question,
+        answer=faq.answer,
+        lesson_number=faq.lesson_number,
+        lesson_title=faq.lesson_title,
+        page_number=faq.page_number,
+        score=match.score,
+    )
 
 
 @app.post("/ask", response_model=AskResponse)

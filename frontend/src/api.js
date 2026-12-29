@@ -16,6 +16,15 @@ export async function askQuestion(question, bookId) {
   return readJson(response);
 }
 
+export async function askFaq(question, bookId) {
+  const response = await fetch("/faq/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question, book_id: bookId ?? null }),
+  });
+  return readJson(response);
+}
+
 export async function getBooks() {
   return readJson(await fetch("/books"));
 }

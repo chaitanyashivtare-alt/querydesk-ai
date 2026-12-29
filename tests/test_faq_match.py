@@ -83,3 +83,22 @@ def test_nltk_preprocessor_removes_stopwords_and_stems():
         pytest.skip("NLTK stopwords data is not downloaded")
     assert "the" not in words and "is" not in words
     assert "forc" in words  # Porter stem of "force"
+
+
+def test_lesson_number_and_title_are_read(tmp_path):
+    path = tmp_path / "faqs.json"
+    path.write_text(
+        json.dumps([{"question": "Q one?", "answer": "A one.", "page": 5,
+                     "lesson": "Lesson 4: Effects of electric current"}]),
+        encoding="utf-8",
+    )
+    faq = load_faqs(path)[0]
+    assert faq.lesson_number == "4"
+    assert faq.lesson_title == "Effects of electric current"
+
+
+def test_missing_lesson_is_allowed(tmp_path):
+    path = tmp_path / "faqs.json"
+    path.write_text(json.dumps([{"question": "Q one?", "answer": "A one."}]), encoding="utf-8")
+    faq = load_faqs(path)[0]
+    assert faq.lesson_number is None and faq.lesson_title is None

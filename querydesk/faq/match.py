@@ -22,6 +22,7 @@ from querydesk.retrieval.semantic import cosine_similarity
 
 DEFAULT_THRESHOLD = 0.3
 _WORD = re.compile(r"[a-z0-9]+")
+_LESSON = re.compile(r"^Lesson\s+(\d+)\s*:\s*(.+)$")
 
 Preprocess = Callable[[str], list[str]]
 
@@ -32,6 +33,8 @@ class Faq:
     question: str
     answer: str
     page_number: int | None
+    lesson_number: str | None = None
+    lesson_title: str | None = None
 
 
 @dataclass(frozen=True)
@@ -65,8 +68,18 @@ class NltkPreprocessor:
         return [self._stem(word) for word in words if word not in self._stopwords]
 
 
+def _parse_lesson(text: str) -> tuple[str | None, str | None]:
+    match = _LESSON.match(text.strip())
+    if match is None:
+        return None, None
+    return match.group(1), match.group(2).strip()
+
+
 def load_faqs(path: str | Path) -> list[Faq]:
-    """Read a JSON list of {"question", "answer", "page"} objects. "page" is optional."""
+    """Read a JSON list of {"question", "answer", "page", "lesson"} objects.
+
+    "page" is optional. "lesson" looks like "Lesson 4: Effects of electric current".
+    """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, list) or not data:
         raise ValueError("the FAQ file must be a non-empty JSON list")
@@ -79,12 +92,15 @@ def load_faqs(path: str | Path) -> list[Faq]:
         if not question or not answer:
             raise ValueError(f"FAQ {number} needs both a question and an answer")
         page = item.get("page")
+        lesson_number, lesson_title = _parse_lesson(str(item.get("lesson", "")))
         faqs.append(
             Faq(
                 faq_id=f"faq-{number:03d}",
                 question=question,
                 answer=answer,
                 page_number=page if isinstance(page, int) else None,
+                lesson_number=lesson_number,
+                lesson_title=lesson_title,
             )
         )
     return faqs
