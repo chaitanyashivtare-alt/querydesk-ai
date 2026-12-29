@@ -10,6 +10,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/ask": backend,
+      "/faq": backend,
       "/books": backend,
       "/health": backend,
       "/lessons": backend,
