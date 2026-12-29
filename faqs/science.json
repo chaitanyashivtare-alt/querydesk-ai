@@ -856,5 +856,341 @@
     "page": 139,
     "question": "What is 'Swayam', the satellite made by COEP students?",
     "answer": "Swayam is a small satellite of about 1 kg, made by a group of students from COEP (College of Engineering, Pune). It was sent into space through ISRO in 2016 and orbits the earth at a height of 515 km. Its main purpose was point-to-point messaging."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "What is the difference between mass and weight?",
+    "answer": "Mass is the amount of matter in an object and it is the same everywhere. Weight is the gravitational force on the object, which changes with the value of g. So the mass and weight of an object on Mars are not the same as on the earth: the mass stays the same, but the weight is smaller on Mars because g is smaller there."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "What are free fall, acceleration due to gravity, escape velocity and centripetal force?",
+    "answer": "Free fall is motion under the influence of gravity alone. Acceleration due to gravity (g) is the acceleration produced by the earth's gravitational force, about 9.8 m/s^2 on the surface. Escape velocity is the minimum speed needed to leave the earth's gravitational pull, about 11.2 km/s on the earth. Centripetal force is the force directed towards the centre of a circle that keeps an object moving along the circle."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "Why does it become harder to pull a heavy object along the floor if g suddenly doubles?",
+    "answer": "Doubling g doubles the weight of the object, so the normal force from the floor doubles. Friction depends on the normal force, so the friction doubles, and it becomes harder to pull the object."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "Why is the value of g zero at the centre of the earth?",
+    "answer": "At the centre of the earth, the mass that pulls on an object comes from all directions and cancels out, so the net gravitational force is zero. g decreases as you go deeper into the earth, and it is zero at the centre."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "A stone is thrown vertically up with speed u and reaches height h. Why is the time to go up the same as the time to come down?",
+    "answer": "Going up, gravity decelerates the stone at g until its velocity becomes zero at height h. Coming down, the same gravity accelerates it at g from rest through the same distance. Because the acceleration is the same and the distance is the same, the time taken is the same in both directions."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "An object takes 5 s to reach the ground from a height of 5 m on a planet. What is g on the planet?",
+    "answer": "g is 0.4 m/s^2."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "An object thrown vertically upwards reaches a height of 500 m. What was its initial velocity, and how long does it take to come back? (g = 10 m/s^2)",
+    "answer": "The initial velocity is 100 m/s and the time to come back to the earth is 20 s."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "A ball falls off a table and reaches the ground in 1 s. What is its speed on reaching the ground, and what is the height of the table? (g = 10 m/s^2)",
+    "answer": "Its speed on reaching the ground is 10 m/s, and the height of the table is 5 m."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "The mass of the earth is 6 x 10^24 kg, and the distance between the earth and the moon is 3.84 x 10^5 km. What is the gravitational force between them?",
+    "answer": "The gravitational force is 2 x 10^20 N, using G = 6.7 x 10^-11 N m^2 kg^-2 and the moon's mass of 7.4 x 10^22 kg."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "The earth's mass is 6 x 10^24 kg, and it is 1.5 x 10^11 m from the sun. If the gravitational force between them is 3.5 x 10^22 N, what is the mass of the sun?",
+    "answer": "The mass of the sun is 1.96 x 10^30 kg."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "The mass and weight of an object on the earth are 5 kg and 49 N. What are they on the moon, where g is one-sixth of its value on the earth?",
+    "answer": "The mass is 5 kg, which is the same everywhere. The weight is 8.17 N, since g on the moon is one-sixth of the earth's value."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "How many electrons are in the outermost shell of alkali metals?",
+    "answer": "Alkali metals have one electron in the outermost shell. Their valency is 1 and they are in group 1."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Where in the modern periodic table are the alkaline earth metals?",
+    "answer": "Alkaline earth metals have valency 2, so they are in group 2 of the modern periodic table."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "An element X forms the chloride XCl, a solid with a high melting point. Which element is in the same group as X?",
+    "answer": "Sodium (Na) is in the same group as X, because XCl is a compound of a group 1 element, like sodium chloride."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Which of the elements Na, Si, He, Mg, P, Li, Cl, Ca, Ar are in period 3?",
+    "answer": "The elements in period 3 are Na (2,8,1), Si (2,8,4) and P (2,8,5), because their electrons are in three shells. Li is in period 2 and He is in period 1."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Which element in N, C, O, B and Al is the most electronegative, and which in Be, C, O, B and Al is the most electropositive?",
+    "answer": "Oxygen (O) is the most electronegative among N, C, O, B and Al. Beryllium (Be) is the most electropositive among Be, C, O, B and Al."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Which of the elements Na, P, Cl, Si and Mg has the largest atoms, and which of K, Li, Na and Be has the smallest atomic radius?",
+    "answer": "Sodium (Na) has the largest atoms among Na, P, Cl, Si and Mg. Beryllium (Be) has the smallest atomic radius among K, Li, Na and Be, because it is the furthest right in period 2."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Which of Al, Si, Na, Mg and S has the highest metallic character, and which of C, Li, F, N and O has the highest nonmetallic character?",
+    "answer": "Sodium (Na) has the highest metallic character among Al, Si, Na, Mg and S. Fluorine (F) has the highest nonmetallic character among C, Li, F, N and O."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 28,
+    "question": "Which element has the smallest atomic size, the smallest atomic mass, and is the most electronegative?",
+    "answer": "Hydrogen (H) has the smallest atomic size and the smallest atomic mass. Fluorine (F) is the most electronegative element. Helium (He) is the noble gas with the smallest atomic radius, and fluorine is also the most reactive nonmetal."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 46,
+    "question": "Which reactants are oxidised and which are reduced in Fe + S gives FeS, and in 2Mg + O2 gives 2MgO?",
+    "answer": "In Fe + S gives FeS, iron is oxidised and sulphur is reduced. In 2Mg + O2 gives 2MgO, magnesium is oxidised and oxygen is reduced."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 46,
+    "question": "In NiO + H2 gives Ni + H2O, which reactant is oxidised and which is reduced?",
+    "answer": "Nickel oxide (NiO) is reduced to nickel, and hydrogen (H2) is oxidised to water."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 46,
+    "question": "Balance the equations: H2S2O7 + H2O gives H2SO4, and NaOH + H2SO4 gives Na2SO4 + H2O.",
+    "answer": "H2S2O7 + H2O gives 2H2SO4. NaOH + H2SO4 gives Na2SO4 + H2O, which balances as 2NaOH + H2SO4 gives Na2SO4 + 2H2O."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 46,
+    "question": "Balance the equation SO2 + H2S gives S + H2O, and Ag + HCl gives AgCl + H2.",
+    "answer": "SO2 + 2H2S gives 3S + 2H2O. 2Ag + 2HCl gives 2AgCl + H2."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 47,
+    "question": "Which of these reactions are endothermic and which are exothermic: HCl + NaOH, 2KClO3 gives 2KCl + 3O2, CaO + H2O, CaCO3 gives CaO + CO2?",
+    "answer": "HCl + NaOH gives NaCl + H2O with heat is exothermic. Decomposition of KClO3 is endothermic, because heat must be supplied. CaO + H2O gives Ca(OH)2 with heat is exothermic. Decomposition of CaCO3 is endothermic."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 47,
+    "question": "What type of reaction is each of these: BaCl2 + ZnSO4, CuSO4 + Fe, 2AgCl gives 2Ag + Cl2, and H2O + CO2 gives H2CO3?",
+    "answer": "BaCl2 + ZnSO4 gives BaSO4 + ZnCl2 is double displacement. CuSO4 + Fe gives FeSO4 + Cu is displacement. 2AgCl gives 2Ag + Cl2 is decomposition. H2O + CO2 gives H2CO3 is combination."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "Why is tungsten used for the filament in an electric bulb?",
+    "answer": "Tungsten has a very high melting point, so it can be heated to about 3400 degrees C and emit light without melting."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "Why is an alloy such as Nichrome used in heaters, boilers and toasters, rather than a pure metal?",
+    "answer": "Nichrome has high resistivity, so it produces a lot of heat when current flows, and it does not melt or oxidise easily at high temperature. Pure metals have lower resistivity."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "Why is copper or aluminium used for electric power transmission?",
+    "answer": "Copper and aluminium have low resistivity, so less energy is lost as heat in the transmission lines."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "Why is the kilowatt-hour used to measure electrical energy in practice rather than the joule?",
+    "answer": "The joule is a very small unit of energy, so for household and industrial use the kilowatt-hour (kWh) is much more convenient. One kWh equals 3.6 x 10^6 J."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "What is the magnetic field around a long straight current-carrying conductor like?",
+    "answer": "The magnetic lines of force are concentric circles with the wire as the centre, in a plane perpendicular to the conductor."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 61,
+    "question": "What is a solenoid, and how does its magnetic field compare with a bar magnet's?",
+    "answer": "A solenoid is a coil of insulated copper wire wound in a chain of loops, like a spring. When current flows, it produces a magnetic field very similar to a bar magnet, with a north pole at one open end and a south pole at the other."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 62,
+    "question": "Heat is produced in a resistor at 100 W when a current of 3 A flows. What is the resistance?",
+    "answer": "The resistance is about 11 ohm, since R = P / I^2 = 100 / 9."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 62,
+    "question": "Two tungsten bulbs of 100 W and 60 W work on 220 V and are connected in parallel. How much current flows in the main conductor?",
+    "answer": "The total current is about 0.72 A."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 62,
+    "question": "Who uses more electrical energy: a 500 W TV set running for 30 minutes, or a 600 W heater running for 20 minutes?",
+    "answer": "The TV set uses more energy. Its energy is 250 Wh, against 200 Wh for the heater."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 62,
+    "question": "An electric iron of 1100 W is used for 2 hours a day. What is the electricity cost for a month of 30 days at Rs 5 per unit?",
+    "answer": "The cost is Rs 330. The iron uses 66 units in the month (1.1 kW x 2 h x 30 days), and 66 x Rs 5 = Rs 330."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "What is latent heat? How does the state of matter change when latent heat is given off?",
+    "answer": "Latent heat is the heat absorbed or released at a constant temperature when a substance changes state. When latent heat is given off, the substance changes to a more compact state, for example from liquid to solid."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "Which principle is used to measure the specific heat capacity of a substance?",
+    "answer": "The principle of heat exchange, used in the mixing method with a calorimeter."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "How do you determine whether air is saturated with vapour?",
+    "answer": "Air is saturated when its relative humidity is 100%, which is when it is at its dew point. The relative humidity is the ratio of the actual vapour present to the amount needed to saturate the air at that temperature."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "In the principle of heat exchange, where is heat transferred from and to, and how is the principle stated?",
+    "answer": "Heat is transferred from the hot object to the cold object. The principle states that the heat lost by the hot object equals the heat gained by the cold object, in an isolated system."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "Equal heat is given to two objects A and B of 1 g each. A rises by 3 degrees C and B by 5 degrees C. Which has more specific heat, and by what factor?",
+    "answer": "Object A has more specific heat, by a factor of 5/3, because heat = mass x specific heat x temperature change, so specific heat is inversely proportional to the temperature rise."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "How many grams of liquid ammonia must evaporate to turn 20 degrees C water into 2 kg of ice at 0 degrees C? (latent heat of vaporisation of ammonia is 341 cal/g)",
+    "answer": "About 586.4 g of ammonia must evaporate."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 72,
+    "question": "How much steam at 100 degrees C must be mixed with 150 g of ice at 0 degrees C to get water at 50 degrees C?",
+    "answer": "About 33 g of steam is needed."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 109,
+    "question": "What is metallurgy, an ore, a mineral and gangue?",
+    "answer": "Metallurgy is the process of extracting metals from their ores and refining them. A mineral is a naturally occurring compound of a metal. An ore is a mineral from which the metal can be extracted economically. Gangue is the unwanted earthy impurity in an ore."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 109,
+    "question": "Which metal is obtained from each ore: bauxite, cassiterite and cinnabar?",
+    "answer": "Bauxite is the ore of aluminium, cassiterite is the ore of tin, and cinnabar is the ore of mercury."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 109,
+    "question": "Why are lemon or tamarind used to clean copper vessels that have turned greenish?",
+    "answer": "Lemon and tamarind contain acids, which react with the green copper oxide or carbonate layer and remove it, leaving the copper clean."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 109,
+    "question": "Divide the metals Cu, Zn, Ca, Mg, Fe, Na and Li into reactive, moderately reactive and less reactive metals.",
+    "answer": "Reactive metals: Ca, Mg, Na and Li. Moderately reactive metals: Zn and Fe. Less reactive metal: Cu."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 109,
+    "question": "Write chemical equations for: aluminium in air; iron filings in copper sulphate; ferric oxide with aluminium; electrolysis of alumina; zinc oxide in dilute hydrochloric acid.",
+    "answer": "4Al + 3O2 gives 2Al2O3. Fe + CuSO4 gives FeSO4 + Cu. Fe2O3 + 2Al gives 2Fe + Al2O3 (with heat). 2Al2O3 gives 4Al + 3O2 (electrolysis). ZnO + 2HCl gives ZnCl2 + H2O."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 134,
+    "question": "Give the IUPAC names of CH3-CH2-CH2-CH3, CH3-CHOH-CH3, CH3-CH2-COOH, CH3-CH2-NH2, CH3-CHO and CH3-CO-CH2-CH3.",
+    "answer": "They are butane, propan-2-ol, propanoic acid, ethanamine, ethanal and butan-2-one."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 134,
+    "question": "What type of reaction is each of these: oxidation of propanol to propanoic acid, combustion of propane, addition of bromine to butene, and substitution of ethane by chlorine?",
+    "answer": "Propanol to propanoic acid is oxidation. Burning propane is combustion. Bromine adding to the double bond of butene is an addition reaction. Ethane reacting with chlorine to replace a hydrogen with chlorine is a substitution reaction."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 135,
+    "question": "What causes the existence of a very large number of carbon compounds?",
+    "answer": "Carbon's ability to form strong covalent bonds with other carbon atoms (catenation), which allows it to form chains and rings, and its tetravalency."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 135,
+    "question": "What are the three types of saturated hydrocarbons?",
+    "answer": "Open-chain straight (for example, butane), open-chain branched (for example, isobutane), and cyclic or ring structures (for example, cyclohexane)."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 135,
+    "question": "Which functional groups contain oxygen as the hetero atom?",
+    "answer": "Alcohol (-OH, for example ethanol), aldehyde (-CHO, for example ethanal), ketone (-CO-, for example propanone) and carboxylic acid (-COOH, for example ethanoic acid)."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 135,
+    "question": "What are vinegar and gasohol, and what are they used for?",
+    "answer": "Vinegar is a dilute solution of ethanoic acid, used in cooking and food preservation. Gasohol is a mixture of ethanol and petrol, used as a fuel for vehicles."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 140,
+    "question": "What is the difference between space and sky?",
+    "answer": "The sky is the part of the atmosphere we see above us, whereas space is the region beyond the atmosphere."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 140,
+    "question": "What are the different objects in the solar system?",
+    "answer": "The sun, the planets, their natural and artificial satellites, and other smaller bodies such as asteroids and comets."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 140,
+    "question": "What is meant by a satellite, and how many natural satellites does the earth have?",
+    "answer": "A satellite is an object that revolves around a planet or the sun in a fixed orbit. Natural satellites are formed naturally, and artificial satellites are man-made. The earth has one natural satellite, the moon."
   }
 ]
