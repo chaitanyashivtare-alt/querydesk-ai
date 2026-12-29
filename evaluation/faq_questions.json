@@ -1,0 +1,186 @@
+[
+  {
+    "question": "what force keeps an object moving in a circle",
+    "expected": "What is centripetal force?"
+  },
+  {
+    "question": "how did newton discover gravity",
+    "expected": "How did Newton discover gravitation?"
+  },
+  {
+    "question": "what are kepler's laws about planets",
+    "expected": "What are Kepler's three laws of planetary motion?"
+  },
+  {
+    "question": "state newton's law of gravitation",
+    "expected": "What is Newton's universal law of gravitation?"
+  },
+  {
+    "question": "what is the value of the gravitational constant",
+    "expected": "What is the universal gravitational constant G?"
+  },
+  {
+    "question": "why do we have high tide and low tide",
+    "expected": "What causes high and low tides?"
+  },
+  {
+    "question": "why does a ball thrown up come back down",
+    "expected": "Why does a stone thrown upwards fall back down?"
+  },
+  {
+    "question": "what speed is needed to leave the earth",
+    "expected": "What is escape velocity?"
+  },
+  {
+    "question": "why do astronauts seem weightless",
+    "expected": "Why do astronauts float in a spacecraft?"
+  },
+  {
+    "question": "what does g stand for in physics",
+    "expected": "What is acceleration due to gravity (g)?"
+  },
+  {
+    "question": "what is the difference between mass and weight",
+    "expected": "What is the difference between mass and weight?"
+  },
+  {
+    "question": "will my weight be different on the moon",
+    "expected": "Will my weight change on the moon?"
+  },
+  {
+    "question": "is it true heavy objects fall faster",
+    "expected": "Do heavy and light objects fall at the same speed?"
+  },
+  {
+    "question": "how many elements are there in the periodic table",
+    "expected": "How many elements are in the modern periodic table, and how is it arranged?"
+  },
+  {
+    "question": "what are the blocks of the periodic table",
+    "expected": "What are the four blocks of the modern periodic table?"
+  },
+  {
+    "question": "what is a physical change compared to a chemical change",
+    "expected": "What is the difference between a physical change and a chemical change?"
+  },
+  {
+    "question": "what does a catalyst do",
+    "expected": "What is a catalyst?"
+  },
+  {
+    "question": "when does a displacement reaction happen",
+    "expected": "What is a displacement reaction?"
+  },
+  {
+    "question": "what is a reaction where two substances join to make one",
+    "expected": "What is a combination reaction?"
+  },
+  {
+    "question": "what is a reaction that breaks one substance into two",
+    "expected": "What is a decomposition reaction?"
+  },
+  {
+    "question": "what is oxidation",
+    "expected": "What is oxidation and reduction?"
+  },
+  {
+    "question": "how do you balance a chemical equation",
+    "expected": "How do you balance a chemical equation?"
+  },
+  {
+    "question": "what is the lens formula",
+    "expected": "What is the lens formula and the sign convention?"
+  },
+  {
+    "question": "why can't i see far away objects clearly",
+    "expected": "What is myopia (nearsightedness) and how is it corrected?"
+  },
+  {
+    "question": "how does an electric motor turn",
+    "expected": "How does an electric motor work?"
+  },
+  {
+    "question": "what does faraday's law say about induced current",
+    "expected": "What is Faraday's law of induction?"
+  },
+  {
+    "question": "which hand rule gives the direction of force on a wire",
+    "expected": "What is Fleming's left hand rule?"
+  },
+  {
+    "question": "at what temperature does air become saturated",
+    "expected": "What is the dew point?"
+  },
+  {
+    "question": "what is the heat needed to melt ice without temperature change",
+    "expected": "What is latent heat of fusion?"
+  },
+  {
+    "question": "how is a rainbow formed",
+    "expected": "How is a rainbow formed?"
+  },
+  {
+    "question": "why do stars twinkle",
+    "expected": "Why do stars twinkle but planets do not?"
+  },
+  {
+    "question": "when does light get fully reflected inside glass",
+    "expected": "What is total internal reflection?"
+  },
+  {
+    "question": "how is aluminium obtained from its ore",
+    "expected": "How is aluminium extracted from alumina?"
+  },
+  {
+    "question": "what is froth flotation",
+    "expected": "What is froth flotation?"
+  },
+  {
+    "question": "what is catenation in carbon",
+    "expected": "What is catenation?"
+  },
+  {
+    "question": "how is soap prepared",
+    "expected": "How is soap made?"
+  },
+  {
+    "question": "who was the first person in space",
+    "expected": "Who was the first person to go into space, and who was the first to walk on the moon?"
+  },
+  {
+    "question": "what is a geostationary satellite",
+    "expected": "What is a geostationary (geosynchronous) satellite?"
+  },
+  {
+    "question": "who won the cricket world cup",
+    "expected": null
+  },
+  {
+    "question": "what is the capital of france",
+    "expected": null
+  },
+  {
+    "question": "how do i cook rice",
+    "expected": null
+  },
+  {
+    "question": "what is the price of petrol today",
+    "expected": null
+  },
+  {
+    "question": "who is the prime minister of india",
+    "expected": null
+  },
+  {
+    "question": "what is the speed of light in glass",
+    "expected": null
+  },
+  {
+    "question": "what is the atomic mass of carbon",
+    "expected": null
+  },
+  {
+    "question": "how do plants make food by photosynthesis",
+    "expected": null
+  }
+]
