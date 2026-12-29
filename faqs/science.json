@@ -248,14 +248,8 @@
   {
     "lesson": "Lesson 3: Chemical Reactions and Equations",
     "page": 35,
-    "question": "What is a balanced chemical equation?",
-    "answer": "A balanced equation has the same number of atoms of each element on both sides. This follows the law of conservation of mass. An unbalanced equation does not have the same number of atoms on both sides."
-  },
-  {
-    "lesson": "Lesson 3: Chemical Reactions and Equations",
-    "page": 35,
     "question": "How do you balance a chemical equation?",
-    "answer": "Write the equation from the word equation, compare the number of atoms of each element on both sides, and start with the compound that has the most atoms. Put a factor in front of a compound to balance an element, but never change a chemical formula. Repeat until every element has the same number of atoms on both sides. For example, NaOH + H2SO4 gives Na2SO4 + H2O, which balances as 2NaOH + H2SO4 gives Na2SO4 + 2H2O."
+    "answer": "A balanced equation has the same number of atoms of each element on both sides. This follows the law of conservation of mass. An unbalanced equation does not have the same number of atoms on both sides. Write the equation from the word equation, compare the number of atoms of each element on both sides, and start with the compound that has the most atoms. Put a factor in front of a compound to balance an element, but never change a chemical formula. Repeat until every element has the same number of atoms on both sides. For example, NaOH + H2SO4 gives Na2SO4 + H2O, which balances as 2NaOH + H2SO4 gives Na2SO4 + 2H2O."
   },
   {
     "lesson": "Lesson 3: Chemical Reactions and Equations",

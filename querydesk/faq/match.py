@@ -43,29 +43,54 @@ class FaqMatch:
     score: float
 
 
-class NltkPreprocessor:
-    """Lowercase, remove English stopwords, and stem, using NLTK.
+# Words that mean the same thing as an FAQ word. Applied to questions and FAQs alike.
+SYNONYMS = {
+    "speed": "velocity",
+    "join": "combination",
+    "combine": "combination",
+    "break": "decomposition",
+    "breaks": "decomposition",
+    "melt": "fusion",
+    "melts": "fusion",
+}
 
-    Needs the NLTK 'stopwords' data once: python -m nltk.downloader stopwords
+
+def apply_synonyms(words: list[str]) -> list[str]:
+    return [SYNONYMS.get(word, word) for word in words]
+
+
+class NltkPreprocessor:
+    """Lowercase, remove English stopwords, lemmatise, and map synonyms, using NLTK.
+
+    Lemmatising keeps "physics" and "physical" apart, which stemming does not.
+    Needs these NLTK data packages once:
+        python -m nltk.downloader stopwords wordnet
     """
 
     def __init__(self) -> None:
         try:
             from nltk.corpus import stopwords
-            from nltk.stem import PorterStemmer
+            from nltk.stem import WordNetLemmatizer
         except ImportError as error:
             raise RuntimeError("NLTK is not installed. Run: python -m pip install nltk") from error
         try:
             self._stopwords = set(stopwords.words("english"))
         except LookupError as error:
             raise RuntimeError(
-                "NLTK stopwords are missing. Run: python -m nltk.downloader stopwords"
+                "NLTK stopwords are missing. Run: python -m nltk.downloader stopwords wordnet"
             ) from error
-        self._stem = PorterStemmer().stem
+        try:
+            self._lemmatize = WordNetLemmatizer().lemmatize
+            self._lemmatize("tests")
+        except LookupError as error:
+            raise RuntimeError(
+                "NLTK wordnet data is missing. Run: python -m nltk.downloader wordnet"
+            ) from error
 
     def __call__(self, text: str) -> list[str]:
         words = _WORD.findall(text.lower())
-        return [self._stem(word) for word in words if word not in self._stopwords]
+        kept = [self._lemmatize(word) for word in words if word not in self._stopwords]
+        return apply_synonyms(kept)
 
 
 def _parse_lesson(text: str) -> tuple[str | None, str | None]:

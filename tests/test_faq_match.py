@@ -82,7 +82,8 @@ def test_nltk_preprocessor_removes_stopwords_and_stems():
     except RuntimeError:
         pytest.skip("NLTK stopwords data is not downloaded")
     assert "the" not in words and "is" not in words
-    assert "forc" in words  # Porter stem of "force"
+    assert "force" in words
+    assert "conductor" in words  # plural lemmatised to singular
 
 
 def test_lesson_number_and_title_are_read(tmp_path):
@@ -102,3 +103,11 @@ def test_missing_lesson_is_allowed(tmp_path):
     path.write_text(json.dumps([{"question": "Q one?", "answer": "A one."}]), encoding="utf-8")
     faq = load_faqs(path)[0]
     assert faq.lesson_number is None and faq.lesson_title is None
+
+
+def test_synonyms_map_question_words_to_faq_words():
+    from querydesk.faq.match import apply_synonyms
+
+    assert apply_synonyms(["speed", "needed", "leave"]) == ["velocity", "needed", "leave"]
+    assert apply_synonyms(["breaks", "one", "substance"]) == ["decomposition", "one", "substance"]
+    assert apply_synonyms(["join", "two"]) == ["combination", "two"]
