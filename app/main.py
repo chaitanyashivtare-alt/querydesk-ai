@@ -21,9 +21,12 @@ class AskRequest(BaseModel):
     book_id: str | None = None
 
 
-# The FAQ covers the Science book only. Other books always use the textbook answer.
-FAQ_BOOK_ID = "science"
-DEFAULT_FAQ_PATH = "faqs/science.json"
+# One FAQ file per book. Books not listed here always use the textbook answer.
+FAQ_FILES = {
+    "science": "faqs/science.json",
+    "history": "faqs/history.json",
+    "geography": "faqs/geography.json",
+}
 
 
 class FaqRequest(BaseModel):
@@ -99,13 +102,19 @@ def get_answerer() -> Library:
 
 
 @lru_cache
-def get_faq_index() -> FaqIndex:
-    """Load the FAQ once. If it cannot load, the chat falls back to the textbook."""
-    path = os.environ.get("EDUSARTHI_FAQ", DEFAULT_FAQ_PATH)
+def _load_faq_index(book_id: str) -> FaqIndex:
+    path = FAQ_FILES[book_id]
+    if book_id == "science":
+        path = os.environ.get("EDUSARTHI_FAQ", path)
     try:
         return FaqIndex(load_faqs(path), preprocess=NltkPreprocessor())
     except (OSError, ValueError, RuntimeError) as error:
         raise HTTPException(status_code=503, detail=f"The FAQ is not ready: {error}") from error
+
+
+def get_faq_index(book_id: str) -> FaqIndex:
+    """Load a book's FAQ once. If it cannot load, the chat falls back to the textbook."""
+    return _load_faq_index(book_id)
 
 
 def _unknown_book(book_id: str | None) -> HTTPException:
@@ -118,10 +127,10 @@ def books(answerer: Library = Depends(get_answerer)) -> list[BookOut]:
 
 
 @app.post("/faq/ask", response_model=FaqOut)
-def faq_ask(request: FaqRequest, index: FaqIndex = Depends(get_faq_index)) -> FaqOut:
-    if request.book_id != FAQ_BOOK_ID:
+def faq_ask(request: FaqRequest) -> FaqOut:
+    if request.book_id not in FAQ_FILES:
         return FaqOut(found=False)
-    match = index.best(request.question)
+    match = get_faq_index(request.book_id).best(request.question)
     if match is None:
         return FaqOut(found=False)
     faq = match.faq

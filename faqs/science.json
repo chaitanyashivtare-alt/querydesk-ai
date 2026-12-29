@@ -854,12 +854,6 @@
   {
     "lesson": "Lesson 1: Gravitation",
     "page": 14,
-    "question": "What is the difference between mass and weight?",
-    "answer": "Mass is the amount of matter in an object and it is the same everywhere. Weight is the gravitational force on the object, which changes with the value of g. So the mass and weight of an object on Mars are not the same as on the earth: the mass stays the same, but the weight is smaller on Mars because g is smaller there."
-  },
-  {
-    "lesson": "Lesson 1: Gravitation",
-    "page": 14,
     "question": "What are free fall, acceleration due to gravity, escape velocity and centripetal force?",
     "answer": "Free fall is motion under the influence of gravity alone. Acceleration due to gravity (g) is the acceleration produced by the earth's gravitational force, about 9.8 m/s^2 on the surface. Escape velocity is the minimum speed needed to leave the earth's gravitational pull, about 11.2 km/s on the earth. Centripetal force is the force directed towards the centre of a circle that keeps an object moving along the circle."
   },
