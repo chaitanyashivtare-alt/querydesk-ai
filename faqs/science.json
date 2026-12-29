@@ -1,0 +1,860 @@
+[
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 1,
+    "question": "How did Newton discover gravitation?",
+    "answer": "As the story goes, Newton saw an apple fall from a tree and wondered why it falls vertically downward and not at an angle. He concluded that the earth attracts the apple towards its centre."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 3,
+    "question": "What is centripetal force?",
+    "answer": "Centripetal force is the force acting on an object that moves along a circle. It is directed towards the centre of the circle. 'Centripetal' means centre seeking."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 4,
+    "question": "What are Kepler's three laws of planetary motion?",
+    "answer": "First: the orbit of a planet is an ellipse with the Sun at one of its foci. Second: the line joining the planet and the Sun sweeps equal areas in equal intervals of time. Third: the square of the period of revolution of a planet is directly proportional to the cube of its mean distance from the Sun."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 5,
+    "question": "What is Newton's universal law of gravitation?",
+    "answer": "Every object in the universe attracts every other object with a definite force. This force is directly proportional to the product of the masses of the two objects and inversely proportional to the square of the distance between them. Written as F = G m1 m2 / d^2."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 5,
+    "question": "What is the universal gravitational constant G?",
+    "answer": "G is the constant of proportionality in Newton's law of gravitation. In SI units its value is 6.673 x 10^-11 N m^2 kg^-2. It was first measured experimentally by Henry Cavendish. In SI units, G equals the gravitational force between two masses of 1 kg kept 1 m apart."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 5,
+    "question": "What happens to gravitational force if the masses or the distance change?",
+    "answer": "If the mass of one object is doubled, the force between the two objects doubles. If the distance between them is doubled, the force becomes one-fourth."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 5,
+    "question": "Why do we not feel the gravitational force between two people sitting near each other?",
+    "answer": "Gravitational force is much weaker than other forces in nature. It controls the universe because of the huge masses of planets, stars and other constituents of the universe."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 6,
+    "question": "What causes high and low tides?",
+    "answer": "The gravitational force of the moon causes the level of sea water to change. Water directly under the moon is pulled towards it, which causes high tide there. At two places 90 degrees away, the water level is at its lowest, causing low tides."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 7,
+    "question": "Why does a stone thrown upwards fall back down?",
+    "answer": "The earth's gravitational force always pulls objects towards the centre of the earth. This constant downward pull reduces the stone's upward velocity to zero, and then the stone falls back towards the earth."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 9,
+    "question": "What is acceleration due to gravity (g)?",
+    "answer": "It is the acceleration produced by the earth's gravitational force on an object. It is denoted by g and is directed towards the centre of the earth. On the earth's surface its value is about 9.8 m/s^2."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 9,
+    "question": "Does the value of g change from place to place?",
+    "answer": "Yes. The earth bulges at the equator and is flatter at the poles, so g is highest at the poles (9.832 m/s^2) and lowest at the equator (9.78 m/s^2). It also decreases as you go higher above the surface, and it decreases as you go deep inside the earth."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 9,
+    "question": "Why does the value of g decrease with height?",
+    "answer": "As you go above the earth's surface, the distance from the centre of the earth increases, so g decreases. The decrease is small for heights much less than the earth's radius, but it is large for satellites."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 10,
+    "question": "What is the difference between mass and weight?",
+    "answer": "Mass is the amount of matter in an object. Its SI unit is kg, it is a scalar, and it is the same everywhere. Weight is the force with which the earth attracts the object. Its SI unit is newton, it is a vector directed towards the centre of the earth, and it changes from place to place. Weight = mass x g."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 10,
+    "question": "Will my weight change on the moon?",
+    "answer": "Yes. Your mass stays the same, but g on the moon is about one-sixth of its value on the earth, so your weight there is about one-sixth. This is why you can jump about six times higher on the moon with the same effort."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 10,
+    "question": "What are gravitational waves?",
+    "answer": "Gravitational waves are waves on the fabric of space-time. Einstein predicted them in 1916. They are very weak and were first detected by scientists using sensitive instruments such as LIGO, about a hundred years after they were predicted."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 12,
+    "question": "What is free fall?",
+    "answer": "An object is in free fall when the only force acting on it is the gravitational force of the earth. Its initial velocity is zero if it is dropped, and it speeds up because of g. True free fall is possible only in vacuum, because air friction and buoyancy also act in air."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 12,
+    "question": "Do heavy and light objects fall at the same speed?",
+    "answer": "In free fall, objects of different masses dropped from the same height reach the ground together, because g is the same for all objects at a given place. Galileo showed this around 1590 by dropping two spheres from the leaning tower of Pisa. A feather falls more slowly in air because of air friction and buoyancy."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "What is escape velocity?",
+    "answer": "Escape velocity is the minimum initial velocity an object needs, when launched vertically from the earth's surface, to overcome the earth's gravitational pull and never fall back. On the earth it is about 11.2 km/s. It is given by v = square root of (2GM/R)."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 14,
+    "question": "Why do spacecraft need a velocity greater than escape velocity to travel to the moon or planets?",
+    "answer": "Their initial velocity must be larger than the escape velocity so they can overcome the earth's gravitational attraction and travel to the moon or other planets."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 15,
+    "question": "Why do astronauts float in a spacecraft?",
+    "answer": "The spacecraft and everything in it are in free fall, because the earth's gravity is the only force acting on them. They are moving along the orbit, so they keep falling around the earth without landing. This is why they appear weightless. The value of g at the space station is only about 11% less than on the earth, so height is not the reason."
+  },
+  {
+    "lesson": "Lesson 1: Gravitation",
+    "page": 7,
+    "question": "Why do the moon and satellites not fall onto the earth?",
+    "answer": "The earth attracts the moon and satellites, but they have a velocity along their orbits. This velocity keeps them moving around the earth. Without it they would fall onto the earth."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 17,
+    "question": "What were Dobereiner's triads?",
+    "answer": "In 1817 the German scientist Dobereiner grouped elements with similar chemical properties into groups of three called triads. In each triad the atomic mass of the middle element was approximately the mean of the other two. Examples are Li, Na, K and Ca, Sr, Ba. Not all known elements could be placed in triads."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 18,
+    "question": "What was Newlands' law of octaves?",
+    "answer": "In 1866 the English scientist John Newlands arranged the elements in increasing order of atomic mass and found that every eighth element had properties similar to the first. He compared this to the octaves in music. The law applied only up to calcium, and it could not accommodate newly discovered elements."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 18,
+    "question": "Who developed the first well-known periodic table, and when?",
+    "answer": "The Russian scientist Dmitri Mendeleev developed the periodic table between 1869 and 1872. He arranged the known elements in increasing order of atomic mass, according to their physical and chemical properties."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 19,
+    "question": "What is Mendeleev's periodic law?",
+    "answer": "Mendeleev's periodic law states that the properties of elements are a periodic function of their atomic masses. In his table, the vertical columns are called groups and the horizontal rows are called periods."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 20,
+    "question": "What were the merits of Mendeleev's periodic table?",
+    "answer": "He revised some atomic masses to fit the elements' properties, for example beryllium's mass was corrected to 9.4. He left gaps for undiscovered elements and predicted their properties, such as eka-aluminium (later gallium) and eka-silicon (later germanium). He also later added a zero group for the noble gases."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 20,
+    "question": "What were the drawbacks of Mendeleev's periodic table?",
+    "answer": "Cobalt and nickel have the same whole-number atomic mass, so their order was unclear. Isotopes, which have the same chemical properties but different atomic masses, could not be placed. The rise in atomic mass was not uniform, so it could not predict how many elements lie between two heavy elements. The position of hydrogen was also unclear."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 21,
+    "question": "What is the modern periodic law?",
+    "answer": "The modern periodic law states that the properties of elements are a periodic function of their atomic numbers. Henry Moseley showed in 1913 that the atomic number equals the positive charge on the nucleus, which is a more fundamental property than atomic mass."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 22,
+    "question": "How many elements are in the modern periodic table, and how is it arranged?",
+    "answer": "The modern periodic table has 118 elements, arranged in increasing order of atomic number. It has 7 periods (horizontal rows) and 18 groups (vertical columns). The lanthanide and actinide series are shown separately at the bottom."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 22,
+    "question": "What are the four blocks of the modern periodic table?",
+    "answer": "The periodic table is divided into four blocks: the s-block (groups 1 and 2), the p-block (groups 13 to 18), the d-block (groups 3 to 12, the transition elements) and the f-block (the lanthanide and actinide series at the bottom)."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 23,
+    "question": "What decides which group and period an element belongs to?",
+    "answer": "Its electronic configuration decides the group and period. Elements in the same group have the same number of valence electrons, and elements in the same period have electrons in the same number of shells."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 24,
+    "question": "Why do the periods have different numbers of elements?",
+    "answer": "The number of elements in each period depends on the electron capacity of the shells, given by 2n^2 (K has 2, L has 8, M has 18). The first period has 2 elements and the second and third periods have 8 each, because of the octet rule."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 25,
+    "question": "How does valency change across a period and down a group?",
+    "answer": "Valency is determined by the number of valence electrons. Across a period, the number of valence electrons increases from left to right, so valency changes accordingly. Within a group, the valency stays the same because the number of valence electrons is the same."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 25,
+    "question": "How does atomic size change in the periodic table?",
+    "answer": "Atomic size, measured as atomic radius in picometres, decreases from left to right across a period, because the nuclear charge increases and pulls the electrons closer. It increases going down a group, because a new shell is added each time."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 26,
+    "question": "Which elements are metals and which are nonmetals in the periodic table?",
+    "answer": "Metals lie on the left side of the zig-zag line in the p-block, nonmetals lie on the right side, and metalloids lie along the border. Metals have 1 to 3 valence electrons and tend to lose them, which is called electropositivity."
+  },
+  {
+    "lesson": "Lesson 2: Periodic Classification of Elements",
+    "page": 27,
+    "question": "How does metallic character change in the periodic table?",
+    "answer": "Metallic character increases going down a group, because the attraction of the nucleus on the valence electrons is lower and it is easier to lose electrons. It decreases from left to right across a period, so nonmetallic character increases from left to right."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 31,
+    "question": "What is the difference between a physical change and a chemical change?",
+    "answer": "In a physical change only the state or form of the matter changes, the composition stays the same, and the change is often reversible, such as ice turning into water. In a chemical change the composition of the matter changes and new substances are formed, such as the burning of coal."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 32,
+    "question": "What is a chemical reaction?",
+    "answer": "A chemical reaction is a process in which some substances undergo bond breaking and are transformed into new substances by the formation of new bonds. The substances that start the reaction are called reactants, and the substances formed are called products."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 32,
+    "question": "What is a chemical equation?",
+    "answer": "A chemical equation is a condensed way of writing a chemical reaction using chemical formulae. For example, CuSO4 + Zn gives ZnSO4 + Cu. A word equation writes the same reaction in words."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 33,
+    "question": "How are the physical states shown in a chemical equation?",
+    "answer": "Solid is written as (s), liquid as (l), gas as (g), and aqueous solution as (aq). A gas product can be shown with an upward arrow, and an insoluble solid (precipitate) with a downward arrow. For example, CuSO4 (aq) + Zn (s) gives ZnSO4 (aq) + Cu (s)."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 33,
+    "question": "How do you show heat or a catalyst in a chemical equation?",
+    "answer": "Heat given from outside is shown by the sign Delta written above the arrow. Conditions such as temperature, pressure or a catalyst are written above or below the arrow. For example, vegetable oil reacts with hydrogen at 60 degrees C in the presence of a nickel catalyst."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 35,
+    "question": "What is a balanced chemical equation?",
+    "answer": "A balanced equation has the same number of atoms of each element on both sides. This follows the law of conservation of mass. An unbalanced equation does not have the same number of atoms on both sides."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 35,
+    "question": "How do you balance a chemical equation?",
+    "answer": "Write the equation from the word equation, compare the number of atoms of each element on both sides, and start with the compound that has the most atoms. Put a factor in front of a compound to balance an element, but never change a chemical formula. Repeat until every element has the same number of atoms on both sides. For example, NaOH + H2SO4 gives Na2SO4 + H2O, which balances as 2NaOH + H2SO4 gives Na2SO4 + 2H2O."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 36,
+    "question": "What is a combination reaction?",
+    "answer": "A combination reaction is a reaction in which two or more reactants combine to form a single product. Examples are magnesium burning in oxygen to form magnesium oxide, and calcium oxide reacting with water to form calcium hydroxide."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 37,
+    "question": "What is a decomposition reaction?",
+    "answer": "A decomposition reaction is one where a single reactant breaks down to form two or more products. Examples are heating calcium carbonate to give calcium oxide and carbon dioxide, and the electrolysis of water into hydrogen and oxygen."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 38,
+    "question": "What is a displacement reaction?",
+    "answer": "A displacement reaction is one in which a more reactive element takes the place of an ion of a less reactive element in a compound. For example, zinc displaces copper from copper sulphate, giving zinc sulphate and copper."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 39,
+    "question": "What is a double displacement reaction?",
+    "answer": "A double displacement reaction is one in which the ions of the reactants are exchanged to form a precipitate. For example, silver nitrate reacts with sodium chloride to form a white precipitate of silver chloride."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 39,
+    "question": "What is the difference between endothermic and exothermic processes?",
+    "answer": "An endothermic process absorbs heat from its surroundings, such as melting ice or dissolving potassium nitrate in water. An exothermic process gives out heat, such as freezing water or dissolving sodium hydroxide in water."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 40,
+    "question": "What is an example of an endothermic and an exothermic chemical reaction?",
+    "answer": "Heating calcium carbonate to form calcium oxide and carbon dioxide is endothermic, because heat must be supplied. Adding water to calcium oxide to form calcium hydroxide is exothermic, because heat is given out."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 40,
+    "question": "What factors affect the rate of a chemical reaction?",
+    "answer": "Four main factors are the nature of the reactants, the size of the reactant particles (smaller particles give a faster rate), the concentration of the reactants (higher concentration gives a faster rate), and the temperature (higher temperature gives a faster rate). A catalyst also changes the rate."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 41,
+    "question": "What is a catalyst?",
+    "answer": "A catalyst is a substance that increases the rate of a chemical reaction without undergoing any chemical change itself. For example, manganese dioxide speeds up the decomposition of potassium chlorate and of hydrogen peroxide."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 42,
+    "question": "What is oxidation and reduction?",
+    "answer": "Oxidation is a reaction in which a reactant combines with oxygen or loses hydrogen. In terms of electrons, oxidation means losing one or more electrons. Reduction is a reaction in which a reactant gains hydrogen or loses oxygen. In terms of electrons, reduction means gaining electrons. Reactions in which both occur together are called redox reactions."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 42,
+    "question": "What is an oxidant (oxidising agent)?",
+    "answer": "An oxidant is a chemical substance that brings about oxidation by making oxygen available, usually through nascent oxygen written as [O]. Examples are acidified potassium dichromate and acidified potassium permanganate. Hydrogen peroxide is a mild oxidant."
+  },
+  {
+    "lesson": "Lesson 3: Chemical Reactions and Equations",
+    "page": 43,
+    "question": "What is a reductant (reducing agent)?",
+    "answer": "A reductant is a substance that brings about reduction. For example, when hydrogen is passed over hot black copper oxide, copper oxide loses oxygen and is reduced to copper, while hydrogen is oxidised to water."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 48,
+    "question": "What is the heating effect of electric current?",
+    "answer": "When a resistor is connected in a circuit, heat is produced in it because of the current. The electrical energy given by the cell is converted into heat energy, which raises the temperature of the resistor. The heat produced is H = I^2 R t, known as Joule's law of heating."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 49,
+    "question": "What is electrical power and its unit?",
+    "answer": "Electrical power P = V x I, where V is the potential difference and I is the current. Its unit is the watt (W). One watt equals one joule per second, and 1 kW equals 1000 W."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 49,
+    "question": "Why does an electric bulb glow and an electric heater get hot?",
+    "answer": "Both use the heating effect of current. Heaters and cookers use a resistor such as a Nichrome coil with high resistivity. A bulb has a tungsten wire, which gets heated to nearly 3400 degrees Celsius and emits light."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 50,
+    "question": "What is a kilowatt-hour and what is one unit of electricity?",
+    "answer": "A kilowatt-hour (kWh) is the energy used when 1 kW of power is used for 1 hour. It equals 3.6 x 10^6 J. One kWh is called one unit of electrical energy, which is what electricity bills measure."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 50,
+    "question": "Why does a fuse wire melt and cut off the supply?",
+    "answer": "In a home circuit the live and neutral wires have a potential difference of 220 V. If their insulation is damaged and they touch, a large current flows and produces heat. The fuse wire melts when the current is too high, which breaks the circuit and prevents a fire. Overloading, when too much current is drawn, also melts the fuse."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 50,
+    "question": "What is a miniature circuit breaker (MCB)?",
+    "answer": "An MCB is a switch that opens the circuit when the current suddenly increases, so the current stops. Many homes use MCBs, although a fuse wire is still usually used for the entire house."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 52,
+    "question": "What did Oersted discover?",
+    "answer": "In 1820 Hans Christian Oersted observed that when a current passes through a metal wire, a magnetic needle near the wire turns through an angle. This showed that electricity and magnetism are related. The unit of magnetic field intensity, the oersted, is named after him."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 53,
+    "question": "What is the magnetic field around a current-carrying wire like?",
+    "answer": "A magnetic field is produced around a straight current-carrying conductor, in the form of concentric circles. The field is weaker as the distance from the wire increases, and stronger when the current is increased."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 53,
+    "question": "What is the right hand thumb rule?",
+    "answer": "Hold the conductor in your right hand so that the thumb points in the direction of the current. The curled fingers then point in the direction of the magnetic field lines. It is also called Maxwell's cork-screw rule."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 55,
+    "question": "What is a solenoid and what is its magnetic field like?",
+    "answer": "A solenoid is a coil of insulated copper wire wound in a chain of loops, like a spring. When current flows through it, its magnetic field is similar to that of a bar magnet. One open end acts as a north pole and the other as a south pole. Inside the solenoid the field is uniform."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 56,
+    "question": "What is Fleming's left hand rule?",
+    "answer": "Stretch the thumb, index finger and middle finger of the left hand perpendicular to each other. If the index finger points in the direction of the magnetic field and the middle finger points in the direction of the current, the thumb gives the direction of the force on the conductor."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 56,
+    "question": "Why does a current-carrying conductor experience a force in a magnetic field?",
+    "answer": "When a current flows through a conductor placed in a magnetic field, a force acts on the conductor. The force is perpendicular to both the current and the magnetic field. It is maximum when the current is perpendicular to the field. Reversing the current reverses the force."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 57,
+    "question": "How does an electric motor work?",
+    "answer": "An electric motor changes electrical energy into mechanical energy. A rectangular loop of copper wire sits between the poles of a magnet. Current flowing through its sides gives forces in opposite directions, which rotates the loop. The split ring and carbon brushes reverse the current in the loop after every half rotation, so the rotation continues in the same direction."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 57,
+    "question": "What is the role of the carbon brushes and split ring in a motor?",
+    "answer": "The carbon brushes connect the external circuit to the rotating loop through the two halves of the split ring. The split ring reverses the direction of current in the loop after every half rotation, so the loop keeps turning in the same direction."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 57,
+    "question": "What is electromagnetic induction?",
+    "answer": "Electromagnetic induction is the production of an electric current by a changing magnetic field. Michael Faraday showed this in 1831 using a moving magnet, and the current produced is called the induced current."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 58,
+    "question": "What is Faraday's law of induction?",
+    "answer": "Whenever the number of magnetic lines of force passing through a coil changes, a current is induced in the coil. This can happen when a magnet moves, when a current in a nearby coil is switched on or off, or when that current is increased or decreased."
+  },
+  {
+    "lesson": "Lesson 4: Effects of electric current",
+    "page": 58,
+    "question": "When is the induced current maximum?",
+    "answer": "The induced current is maximum when the motion of the conductor is perpendicular to the magnetic field. Fleming's right hand rule gives the direction of the induced current."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 63,
+    "question": "What is latent heat of fusion?",
+    "answer": "It is the heat energy absorbed at a constant temperature when a solid changes into a liquid, such as ice melting at 0 degrees C. The heat is used to weaken the bonds between the particles, so the temperature does not rise during the change. The specific latent heat of fusion is the amount absorbed by unit mass."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 64,
+    "question": "What is latent heat of vaporisation?",
+    "answer": "It is the heat energy absorbed at a constant temperature when a liquid changes into a gas, such as water boiling at 100 degrees C. The heat breaks the bonds between the liquid molecules, so the temperature stays constant. The specific latent heat of vaporisation is the amount absorbed by unit mass."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 64,
+    "question": "What is regelation?",
+    "answer": "Regelation is the phenomenon in which ice melts under applied pressure and then turns back into ice when the pressure is removed. Pressure lowers the melting point of ice below 0 degrees C. This is why a wire can pass through an ice slab without breaking it, and why two pieces of ice pressed together stick."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 65,
+    "question": "What is the anomalous behaviour of water?",
+    "answer": "Most liquids expand when heated, but water contracts when heated from 0 degrees C to 4 degrees C. Its volume is minimum and its density is maximum at 4 degrees C. Above 4 degrees C it expands as usual."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 66,
+    "question": "Why do aquatic animals survive in cold regions when the air is below 0 degrees C?",
+    "answer": "Water is densest at 4 degrees C, so the cold water sinks and the water at the bottom stays at about 4 degrees C. Ice forms only at the surface, so aquatic life survives below it. Water pipes can break in cold regions because water expands when it freezes."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 67,
+    "question": "What is humidity and relative humidity?",
+    "answer": "Humidity is the moisture in the atmosphere, from water vapour produced by evaporation. Relative humidity is the ratio of the actual mass of water vapour in a given volume of air to the mass needed to saturate that air at the same temperature, expressed as a percentage. At 60% relative humidity or more, air feels humid."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 67,
+    "question": "What is the dew point?",
+    "answer": "The dew point is the temperature to which unsaturated air must be cooled to become saturated with water vapour. The relative humidity at the dew point is 100%. Below this temperature the excess vapour condenses into water droplets, which is why dew forms on leaves and car windows in the early morning."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 68,
+    "question": "What is specific heat capacity?",
+    "answer": "Specific heat capacity is the amount of heat needed to raise the temperature of a unit mass of a substance by 1 degree C. It is denoted by c. The heat absorbed is m x c x change in temperature. For example, water has a specific heat of 1 cal/g degrees C, and iron has 0.110."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 68,
+    "question": "What is the unit of heat?",
+    "answer": "The SI unit of heat is the joule (J). The calorie (cal) is used in CGS units. One calorie is the heat needed to raise 1 g of water by 1 degree C, from 14.5 to 15.5 degrees C, and 1 cal equals 4.18 J."
+  },
+  {
+    "lesson": "Lesson 5: Heat",
+    "page": 69,
+    "question": "What is the principle of heat exchange?",
+    "answer": "In an isolated system, the heat lost by the hot object equals the heat gained by the cold object. The temperatures change until both reach the same value. The mixing method and a calorimeter are used to measure specific heat."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 74,
+    "question": "What is refraction of light?",
+    "answer": "Refraction is the change in direction of light when it passes from one transparent medium into another. This is why a pencil partly in water looks bent or thicker, and why a coin in a vessel becomes visible when water is poured in."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 75,
+    "question": "What are the laws of refraction?",
+    "answer": "First, the incident ray, the refracted ray and the normal at the point of incidence lie in the same plane. Second, for a given pair of media, the ratio sin i / sin r is constant. This is Snell's law, and the constant is the refractive index n. A ray along the normal (i = 0) is not bent."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 75,
+    "question": "What is refractive index?",
+    "answer": "The refractive index of a medium is the ratio of the speed of light in vacuum to its speed in that medium. Equivalently, the refractive index of medium 2 with respect to medium 1 is the speed of light in medium 1 divided by its speed in medium 2. It differs for different media and for different colours. For example, water has 1.33 and diamond has 2.42."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 76,
+    "question": "Does light bend towards or away from the normal?",
+    "answer": "When light passes from a rarer medium to a denser medium, it bends towards the normal. When it passes from a denser medium to a rarer medium, it bends away from the normal. If light hits the boundary normally, it is not bent."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 76,
+    "question": "Why do stars twinkle but planets do not?",
+    "answer": "Stars are so far away that they look like point sources. Air density and refractive index keep changing, so a star's position and brightness keep changing, and it twinkles. Planets are closer and appear as a collection of point sources, so their average position and brightness stay steady, and they do not twinkle."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 76,
+    "question": "What is a mirage?",
+    "answer": "A mirage is an illusion caused by refraction. Air near a hot road or desert surface is hotter and rarer than the air above it. Light from a distant object bends gradually, so it appears to come from the ground, like water on the road."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 77,
+    "question": "Why can we see the sun before it rises and after it sets?",
+    "answer": "The atmosphere refracts sunlight, so light from the Sun, even when it is slightly below the horizon, reaches us along a curved path. We therefore see the Sun a little before it appears above the horizon, and a little after it goes below it."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 78,
+    "question": "What is dispersion of light?",
+    "answer": "Dispersion is the splitting of white light into its component colours while passing through a medium such as a glass prism. The colours are violet, indigo, blue, green, yellow, orange and red. Red bends the least and violet bends the most, because the refractive index depends on the colour. Newton was the first to obtain the Sun's spectrum with a prism."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 78,
+    "question": "What is total internal reflection?",
+    "answer": "When light passes from a denser medium into a rarer medium, at an angle of incidence greater than the critical angle, all the light is reflected back into the denser medium. This is total internal reflection. The critical angle is the angle of incidence for which the angle of refraction is 90 degrees."
+  },
+  {
+    "lesson": "Lesson 6: Refraction of light",
+    "page": 79,
+    "question": "How is a rainbow formed?",
+    "answer": "A rainbow is formed by the combined effect of refraction, dispersion and total internal reflection. Sunlight enters raindrops, which act as small prisms, and is refracted and dispersed. It is then totally internally reflected inside the drop and refracted again as it leaves, separating into colours."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 82,
+    "question": "What is the principal focus and focal length of a lens?",
+    "answer": "The principal focus is the point on the principal axis where rays parallel to the axis converge (convex lens) or appear to come from (concave lens). The focal length is the distance between the optical centre and the principal focus."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 82,
+    "question": "What is the optical centre of a lens?",
+    "answer": "The optical centre is the point inside the lens on the principal axis through which light rays pass without changing their path."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 82,
+    "question": "What is the difference between convex and concave lenses?",
+    "answer": "A convex lens is thicker in the middle and converges parallel rays to a point, so it is called a converging lens. A concave lens is thinner in the middle and makes parallel rays diverge, so it is called a diverging lens."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 83,
+    "question": "What are the three rules for ray diagrams for convex lenses?",
+    "answer": "First, a ray parallel to the principal axis passes through the principal focus after refraction. Second, a ray passing through the principal focus becomes parallel to the principal axis after refraction. Third, a ray passing through the optical centre goes straight through without changing direction."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 83,
+    "question": "Where is the image formed by a convex lens when the object is beyond 2F1?",
+    "answer": "The image is formed between F2 and 2F2. It is real, inverted and smaller than the object. The book's table lists the image position, size and nature for each position of the object."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 84,
+    "question": "What images does a concave lens form?",
+    "answer": "A concave lens always forms an image that is virtual, erect and smaller than the object. The image lies between the optical centre and the focus F1."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 86,
+    "question": "What is the lens formula and the sign convention?",
+    "answer": "The lens formula is 1/v - 1/u = 1/f, where u is the object distance, v is the image distance and f is the focal length. The distances are measured from the optical centre using the Cartesian sign convention, and the formula applies to any spherical lens."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 89,
+    "question": "What is myopia (nearsightedness) and how is it corrected?",
+    "answer": "In myopia a person can see nearby objects clearly but distant objects look blurred, because the image of a distant object forms in front of the retina. It is corrected with spectacles that have a concave lens, which has negative power."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 89,
+    "question": "What is hypermetropia (farsightedness) and how is it corrected?",
+    "answer": "In hypermetropia a person can see distant objects clearly but nearby objects look blurred, because the image forms behind the retina. It is corrected with spectacles that have a convex lens, which has positive power."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 89,
+    "question": "What is presbyopia?",
+    "answer": "Presbyopia is the loss of focusing power of the eye lens with age. The muscles near the lens lose their ability to change its focal length, so the near point moves farther from the eye, and older people cannot see nearby objects clearly."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 91,
+    "question": "How does a simple microscope work?",
+    "answer": "A simple microscope, or magnifying lens, is a convex lens with a short focal length. It produces a virtual, erect and larger image of an object. It is used for watch repair and for testing precious gems."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 91,
+    "question": "How does a compound microscope work?",
+    "answer": "A compound microscope has two convex lenses: an objective with a small cross-section and small focal length, and an eyepiece with a larger cross-section and larger focal length. The image formed by the objective acts as the object for the eyepiece, which gives higher magnification."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 91,
+    "question": "How does a refracting telescope work?",
+    "answer": "A refracting telescope uses lenses to see distant objects in magnified form. The objective has a large diameter and large focal length to collect light, and the image it forms acts as the object for the eyepiece, which forms the final image."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 91,
+    "question": "What is persistence of vision?",
+    "answer": "An image of an object remains on the retina for about 1/16 of a second after the object is removed. This is called persistence of vision."
+  },
+  {
+    "lesson": "Lesson 7: Lenses",
+    "page": 91,
+    "question": "How do we see colours?",
+    "answer": "The retina has rod-shaped cells, which respond to the brightness of light, and cone-shaped cells, which respond to colour and send colour information to the brain."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 94,
+    "question": "What are the physical properties of metals?",
+    "answer": "Metals are mostly solid, except mercury and gallium, which are liquid at room temperature. They have metallic lustre, are ductile and malleable, and are good conductors of heat and electricity. Most metals are hard, but lithium, sodium and potassium are soft. Metals have high melting and boiling points, except sodium, potassium, mercury and gallium, which have low ones. Tungsten has the highest melting point (3422 degrees C)."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 94,
+    "question": "What are the physical properties of nonmetals?",
+    "answer": "Nonmetals exist as solids, liquids and gases. Bromine is a liquid. Most nonmetals have no lustre, although iodine is shiny. Most are not hard, except diamond, the hardest natural substance. They have low melting and boiling points and are bad conductors of heat and electricity, except graphite, which conducts electricity."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 95,
+    "question": "How do metals react with oxygen and water?",
+    "answer": "Most metals combine with oxygen on heating to form metal oxides. Sodium reacts with air even at room temperature, so it is kept in kerosene. Sodium and potassium react vigorously with water to give hydrogen. Calcium reacts less vigorously. Aluminium, iron and zinc react with steam, but not with cold or hot water. Gold, silver and copper do not react with water."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 96,
+    "question": "How do metals react with acids?",
+    "answer": "Magnesium, aluminium, iron and zinc react with dilute hydrochloric or sulphuric acid to give a salt and hydrogen gas. Nitric acid is different: copper reacts with it to form copper nitrate and nitrogen oxides, such as NO2 with concentrated nitric acid and NO with dilute nitric acid. Aqua regia, a mix of concentrated hydrochloric and nitric acid in the ratio 3:1, can dissolve gold and platinum."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 97,
+    "question": "What is the reactivity series of metals?",
+    "answer": "The reactivity series is the arrangement of metals in order of reactivity, found from displacement reactions. A more reactive metal displaces a less reactive metal from its salt solution. For example, iron displaces copper from copper sulphate, so iron is more reactive than copper. Among the metals in the series, magnesium is more reactive than aluminium, which is more reactive than zinc, which is more reactive than iron."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 97,
+    "question": "Why do noble gases not react, and why do metals and nonmetals react?",
+    "answer": "Noble gases have a complete outer shell, so they are chemically inert. Metals and nonmetals react to reach the electron configuration of the nearest noble gas. Metals lose electrons to form positive ions, while nonmetals gain electrons to form negative ions. Sodium chloride forms this way."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 102,
+    "question": "What is magnetic separation in ore concentration?",
+    "answer": "In magnetic separation, powdered ore is passed over a magnetic roller. Magnetic particles stick to the roller and fall into a separate collector, while non-magnetic particles fall elsewhere. Cassiterite, a tin ore, is separated this way."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 102,
+    "question": "What is froth flotation?",
+    "answer": "Froth flotation separates sulphide ores from gangue, using the fact that sulphide particles are wetted by oil (hydrophobic) while gangue is wetted by water (hydrophilic). The finely ground ore is stirred in water with pine oil, and air bubbles carry the sulphide particles up in a froth. It is used for zinc blende (ZnS) and copper pyrite (CuFeS2)."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 103,
+    "question": "How are highly reactive metals extracted?",
+    "answer": "Highly reactive metals such as sodium, calcium, magnesium and aluminium are extracted by electrolytic reduction. For example, sodium and calcium are obtained by electrolysis of their molten chloride salts. The metal is deposited at the cathode, and chlorine gas is released at the anode."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 103,
+    "question": "What is leaching and how is bauxite concentrated?",
+    "answer": "Leaching dissolves the useful part of an ore in a solution while the gangue does not dissolve. Bauxite, the aluminium ore, is leached with concentrated sodium hydroxide (Bayer's process) or sodium carbonate (Hall's process). The alumina dissolves as sodium aluminate, aluminium hydroxide is then precipitated, and it is calcined to give pure alumina."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 105,
+    "question": "How is aluminium extracted from alumina?",
+    "answer": "Alumina is dissolved with cryolite and fluorspar to lower its melting point, then electrolysed in a steel tank lined with graphite, which acts as the cathode. Aluminium is deposited at the cathode and, being heavier, collects at the bottom. Oxygen is released at the graphite anode, which must be replaced from time to time because it is oxidised."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 104,
+    "question": "What are roasting and calcination?",
+    "answer": "Roasting heats a sulphide ore strongly in air to convert it into an oxide. Calcination heats a carbonate ore strongly in limited air to convert it into an oxide. For example, zinc sulphide is roasted to zinc oxide, and zinc carbonate is calcined to zinc oxide."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 105,
+    "question": "How are moderately reactive metals like zinc and iron extracted?",
+    "answer": "They are first converted to oxides by roasting or calcination, then the oxide is reduced to metal using a reductant such as carbon. For example, zinc oxide is reduced by carbon to zinc."
+  },
+  {
+    "lesson": "Lesson 8: Metallurgy",
+    "page": 105,
+    "question": "What is the thermit reaction?",
+    "answer": "In the thermit reaction, iron oxide reacts with aluminium to form molten iron and aluminium oxide, with a large amount of heat. Aluminium displaces iron from its oxide because it is more reactive."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 111,
+    "question": "Why are most carbon compounds poor conductors of electricity and have low melting points?",
+    "answer": "Most carbon compounds do not form ions, because their bonds are covalent, which means they share electrons. Their melting and boiling points are generally below 300 degrees C, which shows that the forces between their molecules are weak."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 112,
+    "question": "What is a covalent bond?",
+    "answer": "A covalent bond is formed when two atoms share a pair of valence electrons, so both atoms reach a noble gas configuration without becoming charged. One shared pair is one covalent bond. Hydrogen forms a single bond in H2."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 112,
+    "question": "Why does carbon form covalent bonds and not ionic bonds?",
+    "answer": "Carbon has four valence electrons. Losing four electrons would give an unstable C4+ ion, and gaining four would give an unstable C4- ion. So carbon shares its four electrons with other atoms to reach the neon configuration."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 113,
+    "question": "What are double and triple bonds?",
+    "answer": "A double bond is two covalent bonds between the same two atoms, as in the oxygen molecule O2. A triple bond is three covalent bonds, as in the nitrogen molecule N2."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 114,
+    "question": "What is catenation?",
+    "answer": "Catenation is carbon's ability to form strong, stable covalent bonds with other carbon atoms, which creates chains or rings. This is why carbon can form millions of compounds, from small molecules such as methane to very large ones such as DNA."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 115,
+    "question": "What is a homologous series?",
+    "answer": "A homologous series is a family of carbon compounds with the same functional group and the same general formula, where each member differs from the next by one CH2 unit. Its molecular mass rises by 14 u, its members have similar chemical properties, and its physical properties such as boiling point change gradually."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 115,
+    "question": "What is the general formula of alkanes, alkenes and alkynes?",
+    "answer": "Alkanes have the general formula CnH2n+2, alkenes have CnH2n, and alkynes have CnH2n-2. For example, ethene is C2H4 and the first alkyne is C2H2."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 118,
+    "question": "What is the IUPAC name of a carbon compound?",
+    "answer": "The IUPAC system gives every carbon compound a unique name made of a prefix, a parent name and a suffix. The parent name comes from the alkane with the same number of carbon atoms. The ending changes to 'ene' for a double bond and 'yne' for a triple bond. The suffix shows the functional group, for example 'ol' for alcohols and 'oic acid' for carboxylic acids."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 118,
+    "question": "What is a functional group?",
+    "answer": "A functional group is an atom or group of atoms that gives a compound its characteristic chemical properties. Examples are -OH (alcohol), -COOH (carboxylic acid), -CHO (aldehyde) and -CO- (ketone)."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 119,
+    "question": "What is combustion of carbon compounds?",
+    "answer": "Carbon compounds burn in oxygen, releasing heat and light. Complete combustion produces carbon dioxide and water. Saturated compounds such as ethanol burn with a clean blue flame. Unsaturated compounds such as naphthalene burn with a yellow, sooty flame, because they contain more carbon."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 122,
+    "question": "What are the uses and properties of ethanol?",
+    "answer": "Ethanol is a clean fuel, because it burns completely to carbon dioxide and water. It is neutral to litmus, soluble in water in all proportions, and a good solvent used in medicines such as tincture iodine. Pure ethanol is lethal in small amounts, and industrial ethanol is mixed with poisonous methanol."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 123,
+    "question": "What are the properties of ethanoic acid?",
+    "answer": "Ethanoic acid, also called acetic acid, is a colourless liquid with a boiling point of about 118 degrees C. Its functional group is carboxylic acid, so it reacts with bases such as sodium hydroxide in neutralisation, and with sodium carbonate to give carbon dioxide."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 124,
+    "question": "What is esterification?",
+    "answer": "Esterification is the reaction of an acid with an alcohol in the presence of an acid catalyst to form an ester and water. Ethanoic acid and ethanol form ethyl ethanoate. Esters have sweet smells, and many fruit odours come from esters."
+  },
+  {
+    "lesson": "Lesson 9: Carbon compounds",
+    "page": 125,
+    "question": "How is soap made?",
+    "answer": "Soap is made by saponification, in which fat is heated with sodium hydroxide solution. The reaction produces soap and glycerin. Saponification is the reaction of an ester with a base that forms a sodium salt of the acid and an alcohol."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 136,
+    "question": "What is an artificial satellite?",
+    "answer": "An artificial satellite is a man-made object that revolves around the earth or another planet in a fixed orbit. The first artificial satellite, Sputnik, was sent into space by the Soviet Union in 1957. The moon is the only natural satellite of the earth."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 136,
+    "question": "Who was the first person to go into space, and who was the first to walk on the moon?",
+    "answer": "Yuri Gagarin of the USSR was the first person to go into space, orbiting the earth in 1961. Neil Armstrong of the USA was the first person to step on the moon in 1969."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 136,
+    "question": "Which Indian went into space, and when?",
+    "answer": "Rakesh Sharma, an Indian, orbited the earth in 1984 in a Russian spacecraft. Kalpana Chawla and Sunita Williams, both of Indian origin, took part in NASA missions."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 137,
+    "question": "How do satellites get their power?",
+    "answer": "Satellites work on solar energy. Solar photovoltaic panels are attached on both sides of the satellite, like wings. Instruments on the satellite receive and transmit signals to and from the earth."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 137,
+    "question": "What are the types of artificial satellites and what do they do?",
+    "answer": "Weather satellites study and predict the weather. Communication satellites connect different places on earth. Broadcast satellites carry television programmes. Navigation satellites find the precise latitude and longitude of a place. Military satellites collect security information. Earth observation satellites study forests, deserts, oceans and natural calamities such as floods and earthquakes."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 138,
+    "question": "What is the critical velocity of a satellite?",
+    "answer": "The critical velocity is the speed a satellite must be given in a direction tangential to its orbit so that it keeps revolving around the earth. It is v = square root of (GM/(R+h)), where R is the earth's radius and h is the satellite's height. It does not depend on the satellite's mass, and it decreases as the height increases."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 139,
+    "question": "What is a geostationary (geosynchronous) satellite?",
+    "answer": "A geostationary satellite orbits at about 35780 km above the equator, in the same direction and time as the earth's rotation, so it takes about 24 hours per orbit and appears stationary from the earth. This lets it observe the same part of the earth continuously. It is used for weather, telephone, television and radio signals."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 139,
+    "question": "What are low earth orbits and medium earth orbits?",
+    "answer": "Low earth orbits are between 180 km and 2000 km above the earth. Satellites for scientific and atmospheric studies, the International Space Station and the Hubble telescope use them, and they complete one revolution in about 90 minutes. Medium earth orbits are between 2000 km and 35780 km. Polar orbits in this range pass over the poles, and global positioning satellites orbit at about 20,200 km."
+  },
+  {
+    "lesson": "Lesson 10: Space Missions",
+    "page": 139,
+    "question": "What is 'Swayam', the satellite made by COEP students?",
+    "answer": "Swayam is a small satellite of about 1 kg, made by a group of students from COEP (College of Engineering, Pune). It was sent into space through ISRO in 2016 and orbits the earth at a height of 515 km. Its main purpose was point-to-point messaging."
+  }
+]
